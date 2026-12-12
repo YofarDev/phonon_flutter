@@ -1,14 +1,17 @@
-// Keeps the Phonon entry points the Dart side looks up with
-// DynamicLibrary.process() (lib/src/bindings.dart) alive.
+// Keeps the Phonon runtime loaded, so the entry points the Dart side looks up
+// with DynamicLibrary.process() (lib/src/bindings.dart) are found.
 //
-// The runtime is vendored as a static archive (Frameworks/PhononCore.xcframework);
-// without a reference the linker would drop its objects, and dead-stripping
-// would remove the symbols, so dlsym() could not find them at runtime. The
-// `used` array below references each one from this pod's object code.
-// Keep it in sync with the lookups in bindings.dart.
+// The runtime is a dynamic framework (Frameworks/PhononCore.xcframework). The
+// references below make the app link it whatever its linker settings (a
+// framework nothing references can be left out with -dead_strip_dylibs), so
+// dyld loads it at launch, and dlsym finds its exported ptts_* symbols. The
+// plugin calls phonon_flutter_keep_alive() when it registers, so this object
+// file is linked in too. Keep the list in sync with bindings.dart.
 
 #include <stdbool.h>
 #include <stdint.h>
+
+#include "phonon_keep_alive.h"
 
 extern void *ptts_new(const char *dir, uint32_t unit, const char *lang);
 extern bool ptts_speak(void *h, const char *text, void *cb, void *user, void *out);
@@ -34,3 +37,7 @@ const void *const phonon_keep_alive[] = {
     (const void *)&ptts_last_error,
     (const void *)&ptts_free,
 };
+
+int32_t phonon_flutter_keep_alive(void) {
+    return (int32_t)(sizeof(phonon_keep_alive) / sizeof(phonon_keep_alive[0]));
+}

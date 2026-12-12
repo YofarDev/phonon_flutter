@@ -9,19 +9,21 @@ On-device text-to-speech with Phonon, through dart:ffi.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'YofarDev' => 'email@example.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  # The same sources as the Swift package (phonon_flutter/Package.swift).
+  s.source_files = 'phonon_flutter/Sources/**/*.{swift,c,h}'
+  s.public_header_files = 'phonon_flutter/Sources/phonon_flutter_keepalive/include/*.h'
   s.dependency 'Flutter'
   s.platform = :ios, '18.0'
 
-  # Phonon runtime 0.8.4 (MIT OR Apache-2.0), a static XCFramework built by
-  # scripts/build_native.sh. The Dart FFI layer finds its symbols with
-  # DynamicLibrary.process(); Classes/PhononKeepAlive.c keeps them alive.
-  s.vendored_frameworks = 'Frameworks/PhononCore.xcframework'
-
-  # The compiled core is built for arm64 only.
+  # Phonon runtime 0.8.4 (MIT OR Apache-2.0), a dynamic framework built by
+  # scripts/build_native.sh, which CocoaPods embeds in the app. The Dart FFI
+  # layer finds its symbols with DynamicLibrary.process().
+  s.vendored_frameworks = 'phonon_flutter/Frameworks/PhononCore.xcframework'
+  # The pod's own framework references the runtime (PhononKeepAlive.c), and
+  # CocoaPods adds the vendored framework only to the app's link.
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
-    'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'x86_64'
+    'OTHER_LDFLAGS' => '$(inherited) -framework PhononCore'
   }
   s.swift_version = '5.0'
 end

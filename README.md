@@ -249,7 +249,7 @@ voice of a model, and writes one WAV per voice (`01_Augustin.wav`, ...) and a
 line:
 
 ```bash
-PHONON_TEST_DYLIB=$PWD/macos/Libraries/libptts_ffi.dylib \
+PHONON_TEST_DYLIB=$PWD/macos/phonon_flutter/Frameworks/PhononCore.xcframework/macos-arm64_x86_64/PhononCore.framework/PhononCore \
 PHONON_TEST_MODEL_DIR=path/to/coreml/bundle \
 PHONON_COMPARE_OUT=voice_samples/mac \
 PHONON_COMPARE_VOICES=Augustin,Arnaud,Jules,Baptiste,Lucien,Marius \
@@ -276,7 +276,7 @@ flutter test
 The live tests load a real runtime and model when pointed at them:
 
 ```bash
-PHONON_TEST_DYLIB=$PWD/macos/Libraries/libptts_ffi.dylib \
+PHONON_TEST_DYLIB=$PWD/macos/phonon_flutter/Frameworks/PhononCore.xcframework/macos-arm64_x86_64/PhononCore.framework/PhononCore \
 PHONON_TEST_MODEL_DIR=/path/to/a/coreml/bundle \
 flutter test test/phonon_engine_live_test.dart test/phonon_tts_live_test.dart
 ```
@@ -318,6 +318,15 @@ flutter build macos --debug --dart-define=PHONON_SELF_CHECK=true
 `scripts/build_native.sh` builds the runtime from the pinned tag with the
 pinned Rust toolchain and copies it into the plugin. It runs on macOS and needs
 Rust, Xcode, `cargo-ndk` and an Android NDK.
+
+On iOS and macOS the runtime is a dynamic `PhononCore.framework`, in
+`ios/phonon_flutter/Frameworks` and `macos/phonon_flutter/Frameworks`
+(`scripts/package_apple.sh` packages it). The plugin supports both Swift
+Package Manager (`ios/phonon_flutter/Package.swift`,
+`macos/phonon_flutter/Package.swift`) and CocoaPods (the podspecs), from the
+same sources. The framework is dynamic on purpose: an App Store archive strips
+the symbols of the app executable, and the Dart side looks the runtime's entry
+points up by name (`DynamicLibrary.process()`).
 
 ## License
 

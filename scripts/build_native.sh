@@ -3,8 +3,13 @@
 # it where the platform build files expect it:
 #
 #   android/src/main/jniLibs/<abi>/libptts_ffi.so   arm64-v8a, x86_64
-#   ios/Frameworks/PhononCore.xcframework           static, device + arm64 simulator
-#   macos/Libraries/libptts_ffi.dylib               dynamic, arm64 + x86_64
+#   ios/phonon_flutter/Frameworks/PhononCore.xcframework     dynamic framework,
+#       device arm64 + simulator arm64 / x86_64 (scripts/package_apple.sh)
+#   macos/phonon_flutter/Frameworks/PhononCore.xcframework   dynamic framework,
+#       arm64 + x86_64
+#
+# The host tests load the macOS framework's binary (PHONON_TEST_DYLIB, see the
+# README).
 #
 # Runs on macOS. Needs Rust (the version pinned below, with cargo-ndk for
 # Android), Xcode and an Android NDK. The toolchain is selected with RUSTUP_TOOLCHAIN, so the
@@ -27,10 +32,10 @@ export PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN="$TOOLCHAIN"
 cargo install cargo-ndk --locked
 rustup target add \
   aarch64-linux-android x86_64-linux-android \
-  aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-darwin \
-  aarch64-apple-ios-macabi x86_64-apple-darwin
+  aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios \
+  aarch64-apple-darwin x86_64-apple-darwin
 
-rm -rf "$WORK" ios/Frameworks/PhononCore.xcframework macos/Libraries/libptts_ffi.dylib
+rm -rf "$WORK"
 git clone --depth 1 --branch "$TAG" "$REPO" "$WORK"
 
 # ---- Android ----------------------------------------------------------------
@@ -50,33 +55,23 @@ BASE="-C debuginfo=0"
 export CARGO_TARGET_AARCH64_APPLE_IOS_RUSTFLAGS="$BASE"
 export CARGO_TARGET_AARCH64_APPLE_IOS_SIM_RUSTFLAGS="$BASE"
 export CARGO_TARGET_AARCH64_APPLE_DARWIN_RUSTFLAGS="$BASE"
-export CARGO_TARGET_AARCH64_APPLE_IOS_MACABI_RUSTFLAGS="$BASE"
 export CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS="-C target-feature=-avx,-avx2"
+export CARGO_TARGET_X86_64_APPLE_IOS_RUSTFLAGS="-C target-feature=-avx,-avx2"
 
 # `kai` adds Arm's KleidiAI kernels for the speech-to-text linears (a no-op on
-# chips without them). `accelerate` is left out: it is speech-to-text only, and
-# in a static archive it makes every app link Accelerate.
-for t in aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-darwin aarch64-apple-ios-macabi; do
+# chips without them). `accelerate` is left out: it is speech-to-text only.
+for t in aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-darwin; do
   echo "building $t"
   (cd "$WORK" && cargo build --release -p ptts-ffi --features kai --target "$t")
 done
-echo "building x86_64-apple-darwin"
-(cd "$WORK" && cargo build --release -p ptts-ffi --target x86_64-apple-darwin)
+for t in x86_64-apple-ios x86_64-apple-darwin; do
+  echo "building $t"
+  (cd "$WORK" && cargo build --release -p ptts-ffi --target "$t")
+done
 
 LIB="$WORK/target"
-mkdir -p ios/Frameworks macos/Libraries third_party/xn-ptts
-rm -rf ios/Frameworks/PhononCore.xcframework macos/Libraries/libptts_ffi.dylib
-xcodebuild -create-xcframework \
-  -library "$LIB/aarch64-apple-ios/release/libptts_ffi.a" -headers "$WORK/ptts-ffi/include" \
-  -library "$LIB/aarch64-apple-ios-sim/release/libptts_ffi.a" -headers "$WORK/ptts-ffi/include" \
-  -output ios/Frameworks/PhononCore.xcframework
-lipo -create \
-  "$LIB/aarch64-apple-darwin/release/libptts_ffi.dylib" \
-  "$LIB/x86_64-apple-darwin/release/libptts_ffi.dylib" \
-  -output macos/Libraries/libptts_ffi.dylib
-install_name_tool -id '@rpath/libptts_ffi.dylib' macos/Libraries/libptts_ffi.dylib
-# Local symbols only: the exported ptts_* entry points stay.
-strip -x macos/Libraries/libptts_ffi.dylib ios/Frameworks/PhononCore.xcframework/*/libptts_ffi.a
+mkdir -p third_party/xn-ptts
 cp "$WORK/LICENSE-MIT" "$WORK/LICENSE-APACHE" "$WORK/ptts-ffi/include/ptts.h" third_party/xn-ptts/
+scripts/package_apple.sh "$LIB"
 
 echo "done"

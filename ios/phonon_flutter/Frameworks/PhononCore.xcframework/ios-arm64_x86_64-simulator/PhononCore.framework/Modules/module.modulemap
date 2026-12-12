@@ -1,0 +1,4 @@
+framework module PhononCore {
+  header "ptts.h"
+  export *
+}

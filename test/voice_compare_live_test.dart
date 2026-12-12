@@ -2,7 +2,7 @@
 // WAV per voice and a timing report. Runs only when pointed at a runtime, a
 // model and an output folder:
 //
-//   PHONON_TEST_DYLIB=$PWD/macos/Libraries/libptts_ffi.dylib \
+//   PHONON_TEST_DYLIB=$PWD/macos/phonon_flutter/Frameworks/PhononCore.xcframework/macos-arm64_x86_64/PhononCore.framework/PhononCore \
 //   PHONON_TEST_MODEL_DIR=<Core ML bundle or checkpoint> \
 //   PHONON_COMPARE_OUT=<folder> \
 //   PHONON_COMPARE_VOICES=Augustin,Arnaud,Jules,Baptiste,Lucien,Marius \

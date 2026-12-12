@@ -150,9 +150,9 @@ class PttsBindings {
     if (Platform.isAndroid || Platform.isLinux) {
       return DynamicLibrary.open('libptts_ffi.so');
     }
-    if (Platform.isMacOS) return DynamicLibrary.open('libptts_ffi.dylib');
-    // The iOS runtime is a static archive linked into the app.
-    if (Platform.isIOS) return DynamicLibrary.process();
+    // On iOS and macOS the runtime is PhononCore.framework, which the app
+    // links and loads at launch: dlsym finds its exported symbols.
+    if (Platform.isIOS || Platform.isMacOS) return DynamicLibrary.process();
     throw UnsupportedError(
       'Phonon has no runtime for ${Platform.operatingSystem}',
     );

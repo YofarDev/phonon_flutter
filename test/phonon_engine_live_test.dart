@@ -1,7 +1,7 @@
 // End-to-end tests against a real model and the real runtime. They run only
 // when both are pointed at:
 //
-//   PHONON_TEST_DYLIB=<path to libptts_ffi.dylib> \
+//   PHONON_TEST_DYLIB=$PWD/macos/phonon_flutter/Frameworks/PhononCore.xcframework/macos-arm64_x86_64/PhononCore.framework/PhononCore \
 //   PHONON_TEST_MODEL_DIR=<checkpoint folder or Core ML bundle> \
 //   flutter test test/phonon_engine_live_test.dart
 import 'dart:ffi';
