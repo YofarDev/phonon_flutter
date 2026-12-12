@@ -10,9 +10,9 @@
 *.iml
 *.log
 /pubspec.lock
-/build/
+# Any build folder, at any depth (example/build, example/android/build...).
+build/
 /coverage/
-example/build/
 example/.dart_tool/
 example/ios/Pods/
 example/macos/Pods/
