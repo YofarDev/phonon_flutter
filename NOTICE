@@ -1,0 +1,16 @@
+This plugin bundles the Phonon runtime (ptts-ffi 0.8.4) built from
+https://github.com/gradium-ai/xn-ptts at tag v0.8.4.
+
+Copyright gradium-ai contributors.
+
+Licensed under either of
+
+  * Apache License, Version 2.0 (LICENSE-APACHE in third_party/xn-ptts, or
+    http://www.apache.org/licenses/LICENSE-2.0)
+  * MIT license (LICENSE-MIT in third_party/xn-ptts, or
+    http://opensource.org/licenses/MIT)
+
+at your option.
+
+The runtime builds on xn and the Mimi codec. It contains no model weights:
+those are downloaded or bundled separately, under their own licenses.

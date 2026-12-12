@@ -1,0 +1,22 @@
+PODS:
+  - Flutter (1.0.0)
+  - phonon_flutter (0.1.0):
+    - Flutter
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - phonon_flutter (from `.symlinks/plugins/phonon_flutter/ios`)
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  phonon_flutter:
+    :path: ".symlinks/plugins/phonon_flutter/ios"
+
+SPEC CHECKSUMS:
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  phonon_flutter: 863ba89efaa5598e3d4f7b66edd5ef409813b793
+
+PODFILE CHECKSUM: aad488bc72fc95256b5cd28e7c909de56025e1d9
+
+COCOAPODS: 1.16.2

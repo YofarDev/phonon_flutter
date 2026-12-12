@@ -1,0 +1,46 @@
+name: phonon_flutter_example
+description: "Demonstrates how to use the phonon_flutter plugin."
+publish_to: 'none'
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  phonon_flutter:
+    path: ../
+  material_ui: ^1.11.1
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # The Core ML bundle iOS and macOS load, exported into this folder with
+  # scripts/export_coreml.sh (gitignored there: it holds model weights).
+  assets:
+    - assets/phonon_coreml/
+    - assets/phonon_coreml/flow-c1200.mlpackage/
+    - assets/phonon_coreml/flow-c1200.mlpackage/Data/com.apple.CoreML/
+    - assets/phonon_coreml/flow-c1200.mlpackage/Data/com.apple.CoreML/weights/
+    - assets/phonon_coreml/mimi-c266.mlpackage/
+    - assets/phonon_coreml/mimi-c266.mlpackage/Data/com.apple.CoreML/
+    - assets/phonon_coreml/mimi-c266.mlpackage/Data/com.apple.CoreML/weights/
+    - assets/phonon_coreml/voices/
+    # phonon-40m-fr with the six French male voices, for the voice
+    # comparison page (export_coreml.sh --voices; gitignored too).
+    - assets/phonon_coreml_fr/
+    - assets/phonon_coreml_fr/flow-c1200.mlpackage/
+    - assets/phonon_coreml_fr/flow-c1200.mlpackage/Data/com.apple.CoreML/
+    - assets/phonon_coreml_fr/flow-c1200.mlpackage/Data/com.apple.CoreML/weights/
+    - assets/phonon_coreml_fr/mimi-c266.mlpackage/
+    - assets/phonon_coreml_fr/mimi-c266.mlpackage/Data/com.apple.CoreML/
+    - assets/phonon_coreml_fr/mimi-c266.mlpackage/Data/com.apple.CoreML/weights/
+    - assets/phonon_coreml_fr/voices/

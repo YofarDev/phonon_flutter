@@ -1,0 +1,42 @@
+name: phonon_flutter
+description: On-device text-to-speech with Phonon (gradium-ai/xn-ptts). Streams 24 kHz speech in English, French, German, Spanish and Portuguese.
+version: 0.1.0
+repository: https://github.com/YofarDev/phonon_flutter
+issue_tracker: https://github.com/YofarDev/phonon_flutter/issues
+
+topics:
+  - tts
+  - text-to-speech
+  - speech
+  - offline
+
+environment:
+  sdk: ^3.5.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  audioplayers: ^6.7.1
+  crypto: ^3.0.8
+  dio: ^5.9.2
+  ffi: ^2.1.0
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: fr.yofardev.phonon_flutter
+        pluginClass: PhononFlutterPlugin
+      ios:
+        pluginClass: PhononFlutterPlugin
+      macos:
+        pluginClass: PhononFlutterPlugin
+      linux:
+        pluginClass: PhononFlutterPlugin

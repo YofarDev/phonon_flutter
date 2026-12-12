@@ -1,0 +1,22 @@
+PODS:
+  - FlutterMacOS (1.0.0)
+  - phonon_flutter (0.1.0):
+    - FlutterMacOS
+
+DEPENDENCIES:
+  - FlutterMacOS (from `Flutter/ephemeral`)
+  - phonon_flutter (from `Flutter/ephemeral/.symlinks/plugins/phonon_flutter/macos`)
+
+EXTERNAL SOURCES:
+  FlutterMacOS:
+    :path: Flutter/ephemeral
+  phonon_flutter:
+    :path: Flutter/ephemeral/.symlinks/plugins/phonon_flutter/macos
+
+SPEC CHECKSUMS:
+  FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
+  phonon_flutter: d88250b9cef3bb2a6fd24ec92456944fdd88eadf
+
+PODFILE CHECKSUM: 26ee6f5033708847cf1376fbc9a71d19413c5b16
+
+COCOAPODS: 1.16.2
