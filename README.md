@@ -241,6 +241,17 @@ deployment target of the pods and of Runner to 15.0, and add the network client
 entitlement (`com.apple.security.network.client`) to download a model or play
 audio.
 
+## Demo
+
+<p>
+  <img src="https://github.com/YofarDev/phonon_flutter/blob/master/example/screen.png?raw=true" alt="Phonon Flutter demo: language, model and voice selection" width="300"/>
+  <img src="https://github.com/YofarDev/phonon_flutter/blob/master/example/screen_options.png?raw=true" alt="Phonon Flutter demo: options and synthesis timings" width="300"/>
+</p>
+
+> See `example/` for a demo app with every language, model and catalog voice
+> (female, male, characters), temperature, seed, compute unit, streaming
+> playback and timings.
+
 ## Comparing voices
 
 `test/voice_compare_live_test.dart` speaks the same quiz-host lines in each

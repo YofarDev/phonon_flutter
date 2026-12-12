@@ -4,6 +4,12 @@ version: 0.1.0
 repository: https://github.com/YofarDev/phonon_flutter
 issue_tracker: https://github.com/YofarDev/phonon_flutter/issues
 
+screenshots:
+  - description: Demo app with language, model and voice selection.
+    path: example/screen.png
+  - description: Demo app with options and synthesis timings.
+    path: example/screen_options.png
+
 topics:
   - tts
   - text-to-speech
