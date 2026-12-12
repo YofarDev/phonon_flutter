@@ -9,6 +9,11 @@ void main() {
         expect(PhononVoice.inLanguage(code), isNotEmpty, reason: code);
       }
       expect(PhononVoice.inLanguage('fr'), hasLength(15));
+      // Male and female voices in every language of the catalog.
+      for (final code in phononVoiceCatalog.map((v) => v.language).toSet()) {
+        final genders = PhononVoice.inLanguage(code).map((v) => v.gender);
+        expect(genders, containsAll(['male', 'female']), reason: code);
+      }
       expect(
           PhononVoice.inLanguage('fr').map((v) => v.locale).toSet(), {'fr-fr'});
     });

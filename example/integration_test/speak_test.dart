@@ -1,4 +1,4 @@
-// Drives the example on a device or desktop: load the bundled model, speak,
+// Drives the example on a device or desktop: speak (which loads the model),
 // and check that audio came out of the real runtime.
 //
 //   flutter test integration_test/speak_test.dart -d macos
@@ -34,25 +34,21 @@ void main() {
     app.main();
     await tester.pumpAndSettle();
 
-    // The example bundles phonon-40m-multilingual's Core ML bundle; pick it.
-    await tester.tap(find.textContaining('phonon-').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('phonon-40m-multilingual').last);
+    // The first bundled (or downloadable) model is selected; its voices of
+    // the selected language show as chips.
+    expect(find.byKey(const Key('model')), findsOneWidget);
+
+    // No streaming, so the status settles on the whole utterance.
+    await tester.tap(find.byKey(const Key('streaming')));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Load'));
-    final loaded = await waitForStatus(
-        tester, (s) => s.startsWith('Loaded') || s.contains('Exception'));
-    expect(loaded, startsWith('Loaded'), reason: 'the model did not load');
-    // On iOS and macOS the voices come with the bundled Core ML bundle, on
-    // Android one is downloaded. Either way a voice was picked in the
-    // text's language rather than the runtime's first one.
-    expect(find.byKey(const Key('voice')), findsOneWidget);
-
-    await tester.tap(find.text('Speak'));
-    final spoken =
-        await waitForStatus(tester, (s) => s.contains('s of audio in'));
-    expect(spoken, contains('first audio'));
+    await tester.tap(find.byKey(const Key('speak')));
+    final spoken = await waitForStatus(
+        tester, (s) => s == 'Playing...' || s == 'Error.');
+    expect(spoken, 'Playing...', reason: 'synthesis failed');
+    final stats =
+        tester.widget<Text>(find.byKey(const Key('stats'))).data ?? '';
+    expect(stats, contains('First audio'));
 
     // Let the page dispose (it stops the player) before the test ends.
     await tester.pumpWidget(const SizedBox.shrink());

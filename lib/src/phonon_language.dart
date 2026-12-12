@@ -5,18 +5,31 @@ import 'phonon_model.dart';
 /// The code selects how the runtime normalizes text before synthesis (numbers,
 /// dates, currency, symbols), so pick the language the text is written in.
 enum PhononLanguage {
-  english('en'),
-  french('fr'),
-  german('de'),
-  spanish('es'),
-  portuguese('pt'),
+  english('en', 'English'),
+  french('fr', 'Français'),
+  german('de', 'Deutsch'),
+  spanish('es', 'Español'),
+  portuguese('pt', 'Português'),
+  italian('it', 'Italiano'),
+  dutch('nl', 'Nederlands'),
+  polish('pl', 'Polski'),
+  swedish('sv', 'Svenska'),
+  norwegian('no', 'Norsk'),
+  finnish('fi', 'Suomi'),
+  arabic('ar', 'العربية'),
+  hindi('hi', 'हिन्दी'),
+  japanese('ja', '日本語'),
+  korean('ko', '한국어'),
 
   /// Reads the text as written, with no normalization.
-  none('none');
+  none('none', 'None');
 
-  const PhononLanguage(this.code);
+  const PhononLanguage(this.code, this.nativeName);
 
   final String code;
+
+  /// The language's name in that language (`Français`, `Deutsch`, ...).
+  final String nativeName;
 
   static PhononLanguage fromCode(String code) => values.firstWhere(
         (l) => l.code == code,

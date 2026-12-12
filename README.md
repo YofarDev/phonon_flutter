@@ -6,7 +6,7 @@ On-device text-to-speech for Flutter, powered by [Phonon](https://github.com/gra
 
 ## Features
 
-- 🌍 **Multilingual**: English, French, German, Spanish and Portuguese with `phonon-40m-multilingual`
+- 🌍 **15 languages**: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish, Swedish, Norwegian, Finnish, Arabic, Hindi, Japanese and Korean, with one 40m model each, plus `phonon-40m-multilingual` for the first five
 - 📦 **Small**: a 40M-parameter model, 75 MB quantized
 - ⚡ **On-device**: nothing leaves the phone, no network needed once the model is there
 - 🌊 **Streaming**: audio arrives chunk by chunk while it is generated
@@ -120,11 +120,17 @@ await tts.setTemperature(0.8);    // higher varies more, 0 removes the randomnes
 | Model | Languages | Size | License | Access |
 | ----- | --------- | ---- | ------- | ------ |
 | `PhononModel.multilingual40m` | en, fr, de, es, pt | 75 MB | CC BY-NC 4.0 | gated |
-| `PhononModel.french40m` | fr | 75 MB | CC BY-NC 4.0 | gated |
 | `PhononModel.english31m` | en | 65 MB | Apache-2.0 | open |
+| `PhononModel.english40m`, `french40m`, `german40m`, `spanish40m`, `portuguese40m`, `italian40m`, `dutch40m`, `polish40m`, `swedish40m`, `norwegian40m`, `finnish40m`, `arabic40m`, `hindi40m`, `japanese40m`, `korean40m` | one each | 75 MB | CC BY-NC 4.0 | gated |
 
-Each model is pinned to a commit and every file is checked against its SHA-256
-after download.
+`PhononModel.all` lists them, and `PhononModel.forLanguage('fr')` the ones of
+a language. A language's own 40m model reads it better than the multilingual
+one (on the French card, Elo 2072 against 2016).
+
+Each model is pinned to a commit and every file is checked after download:
+against its SHA-256, or, for the small files of a gated repo whose terms the
+catalog's author had not accepted, against the git blob SHA-1 Hugging Face
+lists for it. `scripts/gen_model_catalog.py` regenerates the catalog.
 
 ### Model setup
 
@@ -250,10 +256,16 @@ PHONON_COMPARE_VOICES=Augustin,Arnaud,Jules,Baptiste,Lucien,Marius \
 flutter test test/voice_compare_live_test.dart
 ```
 
-The example app has the same comparison on a device: the voice button in the
-app bar, or `--dart-define=PHONON_PAGE=voices` to open it first. It loads
-`assets/phonon_coreml_fr`, a `phonon-40m-fr` bundle exported with the six
-French male voices, or `assets/phonon_coreml` on iOS and macOS.
+The example app has the same comparison on a device: the compare button in
+the app bar, or `--dart-define=PHONON_PAGE=voices` to open it first.
+
+On iOS and macOS the example loads the Core ML bundles in its assets:
+`assets/phonon_coreml` (`phonon-40m-multilingual`, the 102 voices of its five
+languages) and `assets/phonon_coreml_fr` (`phonon-40m-fr`, the 15 French
+voices), both exported with `scripts/export_coreml.sh --voices` and
+gitignored. The other languages need a bundle of their own model, added to
+`DemoController.coreMLAssetDirs`. On Android every model and voice is
+downloaded on first use.
 
 ## Testing
 

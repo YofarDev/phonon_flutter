@@ -1,6 +1,9 @@
+import 'phonon_model_catalog.g.dart';
+
 /// A file of a model's checkpoint folder on Hugging Face.
 class PhononModelFile {
-  const PhononModelFile(this.path, this.bytes, this.sha256);
+  const PhononModelFile(this.path, this.bytes, this.sha256,
+      {this.gitBlobSha1 = ''});
 
   /// Path inside the model folder.
   final String path;
@@ -9,8 +12,14 @@ class PhononModelFile {
   final int bytes;
 
   /// SHA-256 of the content, that a downloaded file is checked against. An
-  /// empty string skips the check (only while a model is being added).
+  /// empty string checks [gitBlobSha1] instead, or nothing if both are empty.
   final String sha256;
+
+  /// Git blob SHA-1 of the content (`sha1("blob <size>\0" + content)`), used
+  /// when [sha256] is not known. Hugging Face lists it for every file of a
+  /// gated repo, while it serves the small files' content only to accounts
+  /// that accepted the terms.
+  final String gitBlobSha1;
 }
 
 /// A Phonon model, as the CPU engine (Android, Linux) loads it.
@@ -55,75 +64,66 @@ class PhononModel {
   final List<PhononModelFile> files;
 
   /// `phonon-40m-multilingual`: English, French, German, Spanish, Portuguese.
-  static const PhononModel multilingual40m = PhononModel(
-    id: 'phonon-40m-multilingual',
-    repoId: 'gradium/phonon-40m-multilingual',
-    revision: '6cd789ef4d045ecaaf164e8c49483f90f7346c48',
-    languages: ['en', 'fr', 'de', 'es', 'pt'],
-    license: 'CC BY-NC 4.0',
-    gated: true,
-    weights: 'model.q8.gguf',
-    files: [
-      PhononModelFile('config.json', 4674,
-          'e312ab694d5ec1f79ccea520a2eeec989969ce07e9b4189ae7e9ad8e035ef82e'),
-      PhononModelFile('default-voice.safetensors', 256136,
-          'dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a'),
-      PhononModelFile('model.q8.gguf', 74553568,
-          '96fa067813244e0c6c5997b98ec2596b65ec8574b14916b48e97db056ff97e27'),
-      PhononModelFile('tokenizer.json', 277749,
-          'a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433'),
-    ],
-  );
+  static const PhononModel multilingual40m = phonon_multilingual40m;
 
-  /// `phonon-40m-fr`: French only. It reads French better than
-  /// [multilingual40m] (Elo 2072 against 2016 on the model card).
-  static const PhononModel french40m = PhononModel(
-    id: 'phonon-40m-fr',
-    repoId: 'gradium/phonon-40m-fr',
-    revision: '313e09abe39ebe470160d58b6e9adfd59a0f3e6a',
-    languages: ['fr'],
-    license: 'CC BY-NC 4.0',
-    gated: true,
-    weights: 'model.q8.gguf',
-    files: [
-      PhononModelFile('config.json', 4241,
-          '5915619c48c42faac1c5cb3d1526d1d90a18d21422addfd10db1c811a1466bb5'),
-      PhononModelFile('default-voice.safetensors', 256136,
-          'a8c97074fdb4044fc8da2873bdccd8b2a64beeedab859d241d5fc11c0c400aad'),
-      PhononModelFile('model.q8.gguf', 74553568,
-          '5582f05aae9bd8fffcdf19782e5ca4c14a9c15c2233d9be6bd98e656762f5c97'),
-      PhononModelFile('tokenizer.json', 277749,
-          'a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433'),
-    ],
-  );
+  /// `phonon-31m-en`: the smallest model, English only, Apache-2.0 (the only
+  /// one that allows commercial use).
+  static const PhononModel english31m = phonon_english31m;
 
-  /// `phonon-31m-en`: the smallest model, English only, Apache-2.0.
-  static const PhononModel english31m = PhononModel(
-    id: 'phonon-31m-en',
-    repoId: 'gradium/phonon-31m-en',
-    revision: '0a1604157a6c659480e779361a61f809451d0d49',
-    languages: ['en'],
-    license: 'Apache-2.0',
-    gated: false,
-    weights: 'model.q8.gguf',
-    files: [
-      PhononModelFile('config.json', 4634,
-          'b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85'),
-      PhononModelFile('default-voice.safetensors', 256136,
-          'dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a'),
-      PhononModelFile('model.q8.gguf', 64512352,
-          'a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae'),
-      PhononModelFile('tokenizer.json', 277967,
-          '691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936'),
-    ],
-  );
+  /// `phonon-40m-en`: English.
+  static const PhononModel english40m = phonon_english40m;
 
-  /// Every model of the catalog.
-  static const List<PhononModel> all = [
-    multilingual40m,
-    french40m,
-    english31m,
-  ];
+  /// `phonon-40m-fr`: French. It reads French better than [multilingual40m]
+  /// (Elo 2072 against 2016 on the model card).
+  static const PhononModel french40m = phonon_french40m;
+
+  /// `phonon-40m-de`: German.
+  static const PhononModel german40m = phonon_german40m;
+
+  /// `phonon-40m-es`: Spanish.
+  static const PhononModel spanish40m = phonon_spanish40m;
+
+  /// `phonon-40m-pt`: Portuguese.
+  static const PhononModel portuguese40m = phonon_portuguese40m;
+
+  /// `phonon-40m-it`: Italian.
+  static const PhononModel italian40m = phonon_italian40m;
+
+  /// `phonon-40m-nl`: Dutch.
+  static const PhononModel dutch40m = phonon_dutch40m;
+
+  /// `phonon-40m-pl`: Polish.
+  static const PhononModel polish40m = phonon_polish40m;
+
+  /// `phonon-40m-sv`: Swedish.
+  static const PhononModel swedish40m = phonon_swedish40m;
+
+  /// `phonon-40m-no`: Norwegian.
+  static const PhononModel norwegian40m = phonon_norwegian40m;
+
+  /// `phonon-40m-fi`: Finnish.
+  static const PhononModel finnish40m = phonon_finnish40m;
+
+  /// `phonon-40m-ar`: Arabic.
+  static const PhononModel arabic40m = phonon_arabic40m;
+
+  /// `phonon-40m-hi`: Hindi.
+  static const PhononModel hindi40m = phonon_hindi40m;
+
+  /// `phonon-40m-ja`: Japanese.
+  static const PhononModel japanese40m = phonon_japanese40m;
+
+  /// `phonon-40m-ko`: Korean.
+  static const PhononModel korean40m = phonon_korean40m;
+
+  /// Every model of the catalog (`scripts/gen_model_catalog.py`).
+  static const List<PhononModel> all = phononModelCatalog;
+
+  /// The models that speak [language] (a code such as `fr`).
+  static List<PhononModel> forLanguage(String language) => [
+        for (final m in all)
+          if (m.languages.contains(language)) m,
+      ];
 
   /// Download size in bytes.
   int get bytes => files.fold(0, (sum, f) => sum + f.bytes);

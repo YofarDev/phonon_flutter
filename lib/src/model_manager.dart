@@ -2,7 +2,7 @@ import 'dart:convert' show json, utf8;
 import 'dart:io';
 import 'dart:typed_data' show Uint8List;
 
-import 'package:crypto/crypto.dart' show sha256;
+import 'package:crypto/crypto.dart' show sha1, sha256;
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
@@ -373,7 +373,7 @@ class PhononModelManager {
   ) async {
     if (await target.exists() &&
         await target.length() == file.bytes &&
-        (file.sha256.isEmpty || await _sha256(target) == file.sha256)) {
+        await _matches(target, file) == null) {
       onProgress(1);
       return false;
     }
@@ -408,13 +408,47 @@ class PhononModelManager {
       if (await part.exists()) await part.delete();
       rethrow;
     }
-    final actual = await _sha256(part);
-    if (file.sha256.isNotEmpty && actual != file.sha256) {
+    final mismatch = await _matches(part, file);
+    if (mismatch != null) {
       await part.delete();
-      throw PhononCorruptDownloadException(file.path, file.sha256, actual);
+      throw PhononCorruptDownloadException(
+          file.path, mismatch.expected, mismatch.actual);
     }
     await part.rename(target.path);
     return true;
+  }
+
+  /// `null` when [f] is [file] by the hash pinned for it (SHA-256, else the
+  /// git blob SHA-1), else what was expected and found.
+  static Future<({String expected, String actual})?> _matches(
+    File f,
+    PhononModelFile file,
+  ) async {
+    if (file.sha256.isNotEmpty) {
+      final actual = await _sha256(f);
+      return actual == file.sha256
+          ? null
+          : (expected: file.sha256, actual: actual);
+    }
+    if (file.gitBlobSha1.isNotEmpty) {
+      final actual = await gitBlobSha1(f);
+      return actual == file.gitBlobSha1
+          ? null
+          : (expected: file.gitBlobSha1, actual: actual);
+    }
+    return null;
+  }
+
+  /// Git's blob id of [file]: SHA-1 of `blob <size>\0` and the content.
+  @visibleForTesting
+  static Future<String> gitBlobSha1(File file) async {
+    final header = utf8.encode('blob ${await file.length()}\u0000');
+    Stream<List<int>> bytes() async* {
+      yield header;
+      yield* file.openRead();
+    }
+
+    return (await sha1.bind(bytes()).first).toString();
   }
 
   static Future<String> _sha256(File file) async {

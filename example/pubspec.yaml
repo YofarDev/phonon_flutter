@@ -12,6 +12,8 @@ dependencies:
     path: ../
   material_ui: ^1.11.1
   path_provider: ^2.1.5
+  logger: ^2.8.0
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -34,8 +36,8 @@ flutter:
     - assets/phonon_coreml/mimi-c266.mlpackage/Data/com.apple.CoreML/
     - assets/phonon_coreml/mimi-c266.mlpackage/Data/com.apple.CoreML/weights/
     - assets/phonon_coreml/voices/
-    # phonon-40m-fr with the six French male voices, for the voice
-    # comparison page (export_coreml.sh --voices; gitignored too).
+    # phonon-40m-fr with the 15 French voices (export_coreml.sh --voices;
+    # gitignored too).
     - assets/phonon_coreml_fr/
     - assets/phonon_coreml_fr/flow-c1200.mlpackage/
     - assets/phonon_coreml_fr/flow-c1200.mlpackage/Data/com.apple.CoreML/
