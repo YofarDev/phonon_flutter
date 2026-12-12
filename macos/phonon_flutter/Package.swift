@@ -26,10 +26,11 @@ let package = Package(
             name: "phonon_flutter_keepalive",
             dependencies: ["PhononCore"]
         ),
-        // Phonon runtime 0.8.4 (MIT OR Apache-2.0), a dynamic framework built
-        // by scripts/build_native.sh. Dynamic, so its exported symbols survive
+        // Phonon runtime 0.8.4 (MIT OR Apache-2.0), a dynamic library built by
+        // scripts/build_native.sh. Dynamic, so its exported symbols survive
         // the App Store archive's stripping: the Dart side finds them with
-        // DynamicLibrary.process().
+        // DynamicLibrary.process(). A plain dylib rather than a framework:
+        // pub would turn a macOS framework's symlinks into copies.
         .binaryTarget(
             name: "PhononCore",
             path: "Frameworks/PhononCore.xcframework"

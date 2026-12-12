@@ -5,11 +5,10 @@
 #   android/src/main/jniLibs/<abi>/libptts_ffi.so   arm64-v8a, x86_64
 #   ios/phonon_flutter/Frameworks/PhononCore.xcframework     dynamic framework,
 #       device arm64 + simulator arm64 / x86_64 (scripts/package_apple.sh)
-#   macos/phonon_flutter/Frameworks/PhononCore.xcframework   dynamic framework,
+#   macos/phonon_flutter/Frameworks/PhononCore.xcframework   dynamic library,
 #       arm64 + x86_64
 #
-# The host tests load the macOS framework's binary (PHONON_TEST_DYLIB, see the
-# README).
+# The host tests load the macOS dylib (PHONON_TEST_DYLIB, see the README).
 #
 # Runs on macOS. Needs Rust (the version pinned below, with cargo-ndk for
 # Android), Xcode and an Android NDK. The toolchain is selected with RUSTUP_TOOLCHAIN, so the

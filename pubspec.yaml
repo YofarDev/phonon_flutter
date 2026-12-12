@@ -1,5 +1,5 @@
 name: phonon_flutter
-description: On-device text-to-speech with Phonon (gradium-ai/xn-ptts). Streams 24 kHz speech in English, French, German, Spanish and Portuguese.
+description: On-device text-to-speech with Phonon (gradium-ai/xn-ptts). Streams 24 kHz speech in 15 languages, on the Neural Engine on iOS and macOS.
 version: 0.1.0
 repository: https://github.com/YofarDev/phonon_flutter
 issue_tracker: https://github.com/YofarDev/phonon_flutter/issues
@@ -38,5 +38,5 @@ flutter:
         pluginClass: PhononFlutterPlugin
       macos:
         pluginClass: PhononFlutterPlugin
-      linux:
-        pluginClass: PhononFlutterPlugin
+      # linux/ is wired up, but no prebuilt runtime ships yet: the platform is
+      # declared once scripts/build_native.sh builds libptts_ffi.so for it.

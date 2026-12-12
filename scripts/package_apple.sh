@@ -1,16 +1,20 @@
 #!/bin/bash
-# Packages the Phonon runtime dylibs built by scripts/build_native.sh as a
-# dynamic PhononCore.framework per platform, in one XCFramework each for iOS
-# and macOS:
+# Packages the Phonon runtime dylibs built by scripts/build_native.sh in one
+# XCFramework each for iOS and macOS:
 #
-#   ios/phonon_flutter/Frameworks/PhononCore.xcframework     device arm64,
-#                                                            simulator arm64 + x86_64
-#   macos/phonon_flutter/Frameworks/PhononCore.xcframework   arm64 + x86_64
+#   ios/phonon_flutter/Frameworks/PhononCore.xcframework     PhononCore.framework,
+#       device arm64, simulator arm64 + x86_64
+#   macos/phonon_flutter/Frameworks/PhononCore.xcframework   libPhononCore.dylib,
+#       arm64 + x86_64
 #
-# Swift Package Manager and CocoaPods both link and embed it. A dynamic
-# framework keeps its exported ptts_* symbols through the App Store archive's
-# symbol stripping, so the Dart side finds them with DynamicLibrary.process().
-# A static archive linked into the app executable would lose them.
+# Dynamic, so the exported ptts_* symbols survive the App Store archive's
+# symbol stripping and the Dart side finds them with DynamicLibrary.process();
+# a static archive linked into the app executable would lose them.
+#
+# macOS gets a plain dylib, not a framework: a macOS framework is a versioned
+# bundle made of symlinks, which pub turns into copies when it packs the
+# plugin, and codesign then rejects ("bundle format is ambiguous"). iOS
+# frameworks are flat, with no symlinks.
 #
 # Usage: scripts/package_apple.sh [cargo target dir]   (default build/xn-ptts/target)
 set -euo pipefail
@@ -61,20 +65,15 @@ ios_framework ios-simulator iPhoneSimulator \
   "$T/aarch64-apple-ios-sim/release/libptts_ffi.dylib" \
   "$T/x86_64-apple-ios/release/libptts_ffi.dylib"
 
-# macOS: a versioned framework.
-fw="$WORK/macos/PhononCore.framework"
-mkdir -p "$fw/Versions/A/Resources" "$fw/Versions/A/Headers" "$fw/Versions/A/Modules"
+# macOS: a dylib, with the header next to it.
+mkdir -p "$WORK/macos/include"
 lipo -create \
   "$T/aarch64-apple-darwin/release/libptts_ffi.dylib" \
   "$T/x86_64-apple-darwin/release/libptts_ffi.dylib" \
-  -output "$fw/Versions/A/PhononCore"
-install_name_tool -id @rpath/PhononCore.framework/Versions/A/PhononCore "$fw/Versions/A/PhononCore"
-strip -x "$fw/Versions/A/PhononCore"
-cp third_party/xn-ptts/ptts.h "$fw/Versions/A/Headers/"
-printf 'framework module PhononCore {\n  header "ptts.h"\n  export *\n}\n' > "$fw/Versions/A/Modules/module.modulemap"
-plist "$fw/Versions/A/Resources/Info.plist" LSMinimumSystemVersion 15.0 MacOSX
-ln -s A "$fw/Versions/Current"
-for f in PhononCore Headers Modules Resources; do ln -s "Versions/Current/$f" "$fw/$f"; done
+  -output "$WORK/macos/libPhononCore.dylib"
+install_name_tool -id @rpath/libPhononCore.dylib "$WORK/macos/libPhononCore.dylib"
+strip -x "$WORK/macos/libPhononCore.dylib"
+cp third_party/xn-ptts/ptts.h "$WORK/macos/include/"
 
 rm -rf ios/phonon_flutter/Frameworks/PhononCore.xcframework macos/phonon_flutter/Frameworks/PhononCore.xcframework
 mkdir -p ios/phonon_flutter/Frameworks macos/phonon_flutter/Frameworks
@@ -83,5 +82,5 @@ xcodebuild -create-xcframework \
   -framework "$WORK/ios-simulator/PhononCore.framework" \
   -output ios/phonon_flutter/Frameworks/PhononCore.xcframework
 xcodebuild -create-xcframework \
-  -framework "$WORK/macos/PhononCore.framework" \
+  -library "$WORK/macos/libPhononCore.dylib" -headers "$WORK/macos/include" \
   -output macos/phonon_flutter/Frameworks/PhononCore.xcframework

@@ -1,3 +1,31 @@
+# pub reads this file instead of .gitignore, so it repeats every entry of
+# .gitignore that must stay out of the package.
+
+# Tooling and build output
+.DS_Store
+.dart_tool/
+.idea/
+.build/
+.swiftpm/
+*.iml
+*.log
+/pubspec.lock
+/build/
+/coverage/
+example/build/
+example/.dart_tool/
+example/ios/Pods/
+example/macos/Pods/
+example/ios/Flutter/ephemeral/
+example/macos/Flutter/ephemeral/
+
+# Exported model bundles: the weights are CC BY-NC 4.0 and are not
+# redistributed with the package.
+example/assets/
+
+# Voice comparison output (test/voice_compare_live_test.dart)
+/voice_samples/
+
+# Generated API docs. scripts/ stays in: apps need export_coreml.sh and
+# fetch_voices.py to make their iOS and macOS bundles.
 doc/
-scripts/
-build/

@@ -1,9 +1,9 @@
 // Keeps the Phonon runtime loaded, so the entry points the Dart side looks up
 // with DynamicLibrary.process() (lib/src/bindings.dart) are found.
 //
-// The runtime is a dynamic framework (Frameworks/PhononCore.xcframework). The
+// The runtime is a dynamic library (Frameworks/PhononCore.xcframework). The
 // references below make the app link it whatever its linker settings (a
-// framework nothing references can be left out with -dead_strip_dylibs), so
+// library nothing references can be left out with -dead_strip_dylibs), so
 // dyld loads it at launch, and dlsym finds its exported ptts_* symbols. The
 // plugin calls phonon_flutter_keep_alive() when it registers, so this object
 // file is linked in too. Keep the list in sync with bindings.dart.

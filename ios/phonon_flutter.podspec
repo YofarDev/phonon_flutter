@@ -7,7 +7,7 @@ On-device text-to-speech with Phonon, through dart:ffi.
                        DESC
   s.homepage         = 'https://github.com/YofarDev/phonon_flutter'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'YofarDev' => 'email@example.com' }
+  s.author           = 'YofarDev'
   s.source           = { :path => '.' }
   # The same sources as the Swift package (phonon_flutter/Package.swift).
   s.source_files = 'phonon_flutter/Sources/**/*.{swift,c,h}'

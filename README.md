@@ -19,9 +19,9 @@ On-device text-to-speech for Flutter, powered by [Phonon](https://github.com/gra
 | Platform | Status | Minimum | Architectures |
 | -------- | ------ | ------- | ------------- |
 | Android | ✅ Tested (emulator) | API 24 | arm64-v8a, x86_64 (no 32-bit) |
-| iOS | ✅ Tested (simulator) | iOS 18.0 | arm64 device, arm64 simulator |
+| iOS | ✅ Tested (simulator) | iOS 18.0 | arm64 device, arm64 and x86_64 simulator |
 | macOS | ✅ Tested | macOS 15.0 | arm64, x86_64 |
-| Linux | ⚠️ Untested | glibc x86_64 | no prebuilt library ships |
+| Linux | ❌ Not yet | glibc x86_64 | `linux/` is wired up, but no prebuilt library ships, so the platform is not declared |
 
 On Android and Linux the model runs on the CPU from a checkpoint folder. On iOS
 and macOS it runs through Core ML from a bundle exported from that checkpoint.
@@ -249,7 +249,7 @@ voice of a model, and writes one WAV per voice (`01_Augustin.wav`, ...) and a
 line:
 
 ```bash
-PHONON_TEST_DYLIB=$PWD/macos/phonon_flutter/Frameworks/PhononCore.xcframework/macos-arm64_x86_64/PhononCore.framework/PhononCore \
+PHONON_TEST_DYLIB=$PWD/macos/phonon_flutter/Frameworks/PhononCore.xcframework/macos-arm64_x86_64/libPhononCore.dylib \
 PHONON_TEST_MODEL_DIR=path/to/coreml/bundle \
 PHONON_COMPARE_OUT=voice_samples/mac \
 PHONON_COMPARE_VOICES=Augustin,Arnaud,Jules,Baptiste,Lucien,Marius \
@@ -276,7 +276,7 @@ flutter test
 The live tests load a real runtime and model when pointed at them:
 
 ```bash
-PHONON_TEST_DYLIB=$PWD/macos/phonon_flutter/Frameworks/PhononCore.xcframework/macos-arm64_x86_64/PhononCore.framework/PhononCore \
+PHONON_TEST_DYLIB=$PWD/macos/phonon_flutter/Frameworks/PhononCore.xcframework/macos-arm64_x86_64/libPhononCore.dylib \
 PHONON_TEST_MODEL_DIR=/path/to/a/coreml/bundle \
 flutter test test/phonon_engine_live_test.dart test/phonon_tts_live_test.dart
 ```
@@ -319,14 +319,20 @@ flutter build macos --debug --dart-define=PHONON_SELF_CHECK=true
 pinned Rust toolchain and copies it into the plugin. It runs on macOS and needs
 Rust, Xcode, `cargo-ndk` and an Android NDK.
 
-On iOS and macOS the runtime is a dynamic `PhononCore.framework`, in
-`ios/phonon_flutter/Frameworks` and `macos/phonon_flutter/Frameworks`
-(`scripts/package_apple.sh` packages it). The plugin supports both Swift
+On iOS and macOS the runtime is a dynamic library in an XCFramework:
+`PhononCore.framework` in `ios/phonon_flutter/Frameworks`, and
+`libPhononCore.dylib` in `macos/phonon_flutter/Frameworks`
+(`scripts/package_apple.sh` packages them). The plugin supports both Swift
 Package Manager (`ios/phonon_flutter/Package.swift`,
 `macos/phonon_flutter/Package.swift`) and CocoaPods (the podspecs), from the
-same sources. The framework is dynamic on purpose: an App Store archive strips
-the symbols of the app executable, and the Dart side looks the runtime's entry
-points up by name (`DynamicLibrary.process()`).
+same sources.
+
+- Dynamic on purpose: an App Store archive strips the symbols of the app
+  executable, and the Dart side looks the runtime's entry points up by name
+  (`DynamicLibrary.process()`).
+- A plain dylib on macOS: a macOS framework is made of symlinks, which pub
+  turns into copies when it packs the plugin, and codesign then rejects the
+  framework.
 
 ## License
 
