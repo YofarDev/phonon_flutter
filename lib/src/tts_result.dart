@@ -48,7 +48,10 @@ class TTSResult {
     buffer.setUint32(offset, sampleRate, Endian.little);
     offset += 4;
     buffer.setUint32(
-        offset, sampleRate * channels * bytesPerSample, Endian.little);
+      offset,
+      sampleRate * channels * bytesPerSample,
+      Endian.little,
+    );
     offset += 4;
     buffer.setUint16(offset, channels * bytesPerSample, Endian.little);
     offset += 2;
@@ -63,8 +66,9 @@ class TTSResult {
     // NaN / infinite samples are written as silence.
     for (var i = 0; i < audioData.length; i++) {
       final value = audioData[i];
-      final sample =
-          value.isFinite ? (value.clamp(-1.0, 1.0) * 32767).round() : 0;
+      final sample = value.isFinite
+          ? (value.clamp(-1.0, 1.0) * 32767).round()
+          : 0;
       buffer.setInt16(offset + i * 2, sample, Endian.little);
     }
 
@@ -72,7 +76,8 @@ class TTSResult {
   }
 
   @override
-  String toString() => 'TTSResult(duration: ${duration.toStringAsFixed(2)}s, '
+  String toString() =>
+      'TTSResult(duration: ${duration.toStringAsFixed(2)}s, '
       'sampleRate: ${sampleRate}Hz, samples: ${audioData.length})';
 }
 
@@ -86,10 +91,10 @@ class GenerationStats {
   });
 
   const GenerationStats.empty()
-      : firstAudioMs = 0,
-        totalMs = 0,
-        frames = 0,
-        samples = 0;
+    : firstAudioMs = 0,
+      totalMs = 0,
+      frames = 0,
+      samples = 0;
 
   /// Milliseconds from the call to the first audio.
   final double firstAudioMs;

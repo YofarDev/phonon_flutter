@@ -14,10 +14,26 @@ const PhononModel phonon_multilingual40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4674, 'e312ab694d5ec1f79ccea520a2eeec989969ce07e9b4189ae7e9ad8e035ef82e'),
-    PhononModelFile('default-voice.safetensors', 256136, 'dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a'),
-    PhononModelFile('model.q8.gguf', 74553568, '96fa067813244e0c6c5997b98ec2596b65ec8574b14916b48e97db056ff97e27'),
-    PhononModelFile('tokenizer.json', 277749, 'a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433'),
+    PhononModelFile(
+      'config.json',
+      4674,
+      'e312ab694d5ec1f79ccea520a2eeec989969ce07e9b4189ae7e9ad8e035ef82e',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      'dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      '96fa067813244e0c6c5997b98ec2596b65ec8574b14916b48e97db056ff97e27',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      277749,
+      'a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433',
+    ),
   ],
 );
 
@@ -31,10 +47,26 @@ const PhononModel phonon_english31m = PhononModel(
   gated: false,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4634, 'b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85'),
-    PhononModelFile('default-voice.safetensors', 256136, 'dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a'),
-    PhononModelFile('model.q8.gguf', 64512352, 'a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae'),
-    PhononModelFile('tokenizer.json', 277967, '691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936'),
+    PhononModelFile(
+      'config.json',
+      4634,
+      'b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      'dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      64512352,
+      'a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      277967,
+      '691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936',
+    ),
   ],
 );
 
@@ -48,10 +80,26 @@ const PhononModel phonon_english40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4634, '3e89e90b9e7ae5a74c6b4e694960c37fd2ec85906d84adfcc1440c64307aa4f1'),
-    PhononModelFile('default-voice.safetensors', 256136, '0de1098d1051686a138d068e83ff09deb5053328bc74ec9541a1fdb90bfc24da'),
-    PhononModelFile('model.q8.gguf', 74553568, 'f6acc8f43cb296be31341b4428a6f01b6402659cd0039b624c4aea224936cf95'),
-    PhononModelFile('tokenizer.json', 277967, '691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936'),
+    PhononModelFile(
+      'config.json',
+      4634,
+      '3e89e90b9e7ae5a74c6b4e694960c37fd2ec85906d84adfcc1440c64307aa4f1',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '0de1098d1051686a138d068e83ff09deb5053328bc74ec9541a1fdb90bfc24da',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      'f6acc8f43cb296be31341b4428a6f01b6402659cd0039b624c4aea224936cf95',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      277967,
+      '691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936',
+    ),
   ],
 );
 
@@ -65,10 +113,26 @@ const PhononModel phonon_french40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '5915619c48c42faac1c5cb3d1526d1d90a18d21422addfd10db1c811a1466bb5'),
-    PhononModelFile('default-voice.safetensors', 256136, 'a8c97074fdb4044fc8da2873bdccd8b2a64beeedab859d241d5fc11c0c400aad'),
-    PhononModelFile('model.q8.gguf', 74553568, '5582f05aae9bd8fffcdf19782e5ca4c14a9c15c2233d9be6bd98e656762f5c97'),
-    PhononModelFile('tokenizer.json', 277749, 'a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '5915619c48c42faac1c5cb3d1526d1d90a18d21422addfd10db1c811a1466bb5',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      'a8c97074fdb4044fc8da2873bdccd8b2a64beeedab859d241d5fc11c0c400aad',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      '5582f05aae9bd8fffcdf19782e5ca4c14a9c15c2233d9be6bd98e656762f5c97',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      277749,
+      'a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433',
+    ),
   ],
 );
 
@@ -82,10 +146,28 @@ const PhononModel phonon_german40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: '49789ddfb7be95a4a022d75ce4955ef63b43c304'),
-    PhononModelFile('default-voice.safetensors', 256136, '28af62a4ed8af73b560dd5f78f48045969a74306f2d85aedcb4c820025f74870'),
-    PhononModelFile('model.q8.gguf', 74553568, '9539ea17382814d94894b419a13a4329b0a3af38f217e98c406161f9ae542bb0'),
-    PhononModelFile('tokenizer.json', 278111, '', gitBlobSha1: '72c0dcacaa598164a35a3d5b9918865342dbb955'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: '49789ddfb7be95a4a022d75ce4955ef63b43c304',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '28af62a4ed8af73b560dd5f78f48045969a74306f2d85aedcb4c820025f74870',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      '9539ea17382814d94894b419a13a4329b0a3af38f217e98c406161f9ae542bb0',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      278111,
+      '',
+      gitBlobSha1: '72c0dcacaa598164a35a3d5b9918865342dbb955',
+    ),
   ],
 );
 
@@ -99,10 +181,28 @@ const PhononModel phonon_spanish40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4634, '', gitBlobSha1: 'eb971fe8e5150119e927209dcbba5a7124f58a68'),
-    PhononModelFile('default-voice.safetensors', 256136, 'be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2'),
-    PhononModelFile('model.q8.gguf', 74553568, 'b90d5897e5e663c56a8975a8b2d6f7db557b9bad59ad82a82361ac56614c2a5c'),
-    PhononModelFile('tokenizer.json', 278837, '', gitBlobSha1: '731a051ef2b816bf148443f6f18056fecbdafad7'),
+    PhononModelFile(
+      'config.json',
+      4634,
+      '',
+      gitBlobSha1: 'eb971fe8e5150119e927209dcbba5a7124f58a68',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      'be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      'b90d5897e5e663c56a8975a8b2d6f7db557b9bad59ad82a82361ac56614c2a5c',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      278837,
+      '',
+      gitBlobSha1: '731a051ef2b816bf148443f6f18056fecbdafad7',
+    ),
   ],
 );
 
@@ -116,10 +216,28 @@ const PhononModel phonon_portuguese40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4634, '', gitBlobSha1: 'b45c9e49061f36c362e69aaf94fbd3be8bc5e63c'),
-    PhononModelFile('default-voice.safetensors', 256136, '842930df459e1d636cdd3414cd60ab2631ebfdff29460a922415e506b1cc5ed1'),
-    PhononModelFile('model.q8.gguf', 74553568, 'e1ab3d6a1a6835ab73ac1fc1b326c9a8238292c101d2050296413ab30dba7681'),
-    PhononModelFile('tokenizer.json', 279034, '', gitBlobSha1: 'd24831c796c012ecb6f013e0d4d5292b23c20d40'),
+    PhononModelFile(
+      'config.json',
+      4634,
+      '',
+      gitBlobSha1: 'b45c9e49061f36c362e69aaf94fbd3be8bc5e63c',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '842930df459e1d636cdd3414cd60ab2631ebfdff29460a922415e506b1cc5ed1',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      'e1ab3d6a1a6835ab73ac1fc1b326c9a8238292c101d2050296413ab30dba7681',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      279034,
+      '',
+      gitBlobSha1: 'd24831c796c012ecb6f013e0d4d5292b23c20d40',
+    ),
   ],
 );
 
@@ -133,10 +251,28 @@ const PhononModel phonon_italian40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: '5a1a85eea733a54eb08159b64bdd7a71ef3be6ea'),
-    PhononModelFile('default-voice.safetensors', 256136, '008eb371f8ffba5d539f86bc8d802f0edc285f8b61be6d8d7cb0a585346bb107'),
-    PhononModelFile('model.q8.gguf', 74553568, '1d20a3c3d5443f2aa8f0cd60a1f02d9ed8f52f37ee09d0d0e969139718937dcb'),
-    PhononModelFile('tokenizer.json', 278330, '', gitBlobSha1: '645f1937d2ebdf488f86a52eb7b2816b32025aab'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: '5a1a85eea733a54eb08159b64bdd7a71ef3be6ea',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '008eb371f8ffba5d539f86bc8d802f0edc285f8b61be6d8d7cb0a585346bb107',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      '1d20a3c3d5443f2aa8f0cd60a1f02d9ed8f52f37ee09d0d0e969139718937dcb',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      278330,
+      '',
+      gitBlobSha1: '645f1937d2ebdf488f86a52eb7b2816b32025aab',
+    ),
   ],
 );
 
@@ -150,10 +286,28 @@ const PhononModel phonon_dutch40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: 'c6fe0318dc732f7c255b2b95437d68fdedf85e15'),
-    PhononModelFile('default-voice.safetensors', 256136, '5ee0a158f794a2046a64d40e32ba8cbc43f28f18a8407583f4905d2564599c30'),
-    PhononModelFile('model.q8.gguf', 74553568, '3174501e34eaf3445b1faa953c65b93deb5b9d00c9939ac01c59c87efca21d3a'),
-    PhononModelFile('tokenizer.json', 277918, '', gitBlobSha1: '1dfdf63675f2b4e23db823fb59efa55838bf4706'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: 'c6fe0318dc732f7c255b2b95437d68fdedf85e15',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '5ee0a158f794a2046a64d40e32ba8cbc43f28f18a8407583f4905d2564599c30',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      '3174501e34eaf3445b1faa953c65b93deb5b9d00c9939ac01c59c87efca21d3a',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      277918,
+      '',
+      gitBlobSha1: '1dfdf63675f2b4e23db823fb59efa55838bf4706',
+    ),
   ],
 );
 
@@ -167,10 +321,28 @@ const PhononModel phonon_polish40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: '6f34c50853ec345505acd7f298801f4e1d231bd1'),
-    PhononModelFile('default-voice.safetensors', 256136, 'a9e4d879b4b0c603526e1ab1cf7505203bf686622e63f84db2584c8ad5bab1d2'),
-    PhononModelFile('model.q8.gguf', 74553568, '6a074e442fd108a0c2bcb02d3b4aab6c7f7dd18bba2efa7f537a6c3d21de6e1d'),
-    PhononModelFile('tokenizer.json', 278753, '', gitBlobSha1: 'd5b469fa4547448ed34fb8577c9bb3061959d5a1'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: '6f34c50853ec345505acd7f298801f4e1d231bd1',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      'a9e4d879b4b0c603526e1ab1cf7505203bf686622e63f84db2584c8ad5bab1d2',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      '6a074e442fd108a0c2bcb02d3b4aab6c7f7dd18bba2efa7f537a6c3d21de6e1d',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      278753,
+      '',
+      gitBlobSha1: 'd5b469fa4547448ed34fb8577c9bb3061959d5a1',
+    ),
   ],
 );
 
@@ -184,10 +356,28 @@ const PhononModel phonon_swedish40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: '037299c82f8e2169754a0b4ee16058e3b4421546'),
-    PhononModelFile('default-voice.safetensors', 256136, '6953a55b8c8572aa157cd15e53b08c0617c2ba41e1c07001f271f7f13e42e846'),
-    PhononModelFile('model.q8.gguf', 74553568, 'f984704038ee06eed82f028cc831d92ce17b2fa5e87ae5efa48e3414e5839ab3'),
-    PhononModelFile('tokenizer.json', 278374, '', gitBlobSha1: 'be0773449b095bc48bd908808cb106eeadf311ed'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: '037299c82f8e2169754a0b4ee16058e3b4421546',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '6953a55b8c8572aa157cd15e53b08c0617c2ba41e1c07001f271f7f13e42e846',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      'f984704038ee06eed82f028cc831d92ce17b2fa5e87ae5efa48e3414e5839ab3',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      278374,
+      '',
+      gitBlobSha1: 'be0773449b095bc48bd908808cb106eeadf311ed',
+    ),
   ],
 );
 
@@ -201,10 +391,28 @@ const PhononModel phonon_norwegian40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4240, '', gitBlobSha1: '2606cd2f5bf5a84c1fc4b560d8ed930372d0a8e7'),
-    PhononModelFile('default-voice.safetensors', 256136, '6251b70a74add25e6259b39d6976696df5665f29428f01c2363f120e01be6fcd'),
-    PhononModelFile('model.q8.gguf', 74553568, 'ad52a1c6327d5d4e35e26f0c583360877a973b9521ccdea5eb10871fb23e2282'),
-    PhononModelFile('tokenizer.json', 278225, '', gitBlobSha1: '8c25d6c62bbf7872176f08e8e05e7298509e7863'),
+    PhononModelFile(
+      'config.json',
+      4240,
+      '',
+      gitBlobSha1: '2606cd2f5bf5a84c1fc4b560d8ed930372d0a8e7',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '6251b70a74add25e6259b39d6976696df5665f29428f01c2363f120e01be6fcd',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      'ad52a1c6327d5d4e35e26f0c583360877a973b9521ccdea5eb10871fb23e2282',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      278225,
+      '',
+      gitBlobSha1: '8c25d6c62bbf7872176f08e8e05e7298509e7863',
+    ),
   ],
 );
 
@@ -218,10 +426,28 @@ const PhononModel phonon_finnish40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: '0953713e824f0035c5047ec8444be5957e0a7535'),
-    PhononModelFile('default-voice.safetensors', 256136, '614ce7d89f700ac80e0f218f99d02ddaf4adc88781e5783f5ee038b61d169e6c'),
-    PhononModelFile('model.q8.gguf', 74553568, 'e1741457d1f6173e252e1791c7bab97031d72801e4805cf499faea1c1a7f898a'),
-    PhononModelFile('tokenizer.json', 278854, '', gitBlobSha1: '418778c6981f2392fc1acab3e875fc4b43315643'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: '0953713e824f0035c5047ec8444be5957e0a7535',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '614ce7d89f700ac80e0f218f99d02ddaf4adc88781e5783f5ee038b61d169e6c',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      'e1741457d1f6173e252e1791c7bab97031d72801e4805cf499faea1c1a7f898a',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      278854,
+      '',
+      gitBlobSha1: '418778c6981f2392fc1acab3e875fc4b43315643',
+    ),
   ],
 );
 
@@ -235,10 +461,28 @@ const PhononModel phonon_arabic40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: '36ab08c3e46e4732980dece8ad40c074f3fff0fc'),
-    PhononModelFile('default-voice.safetensors', 256136, '5e7ab363c3cc115106192eaa89e54e4f4be3a9d2e3f74036d8e7edf8cf50e452'),
-    PhononModelFile('model.q8.gguf', 74553568, '116cf5247d91a9183950552a6f82ecfcbbec6ee1d2b10c4afce3bc9cfaa91385'),
-    PhononModelFile('tokenizer.json', 285221, '', gitBlobSha1: '82f0682f7cfa594660d7fd86ca9c635b05f2b572'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: '36ab08c3e46e4732980dece8ad40c074f3fff0fc',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '5e7ab363c3cc115106192eaa89e54e4f4be3a9d2e3f74036d8e7edf8cf50e452',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      '116cf5247d91a9183950552a6f82ecfcbbec6ee1d2b10c4afce3bc9cfaa91385',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      285221,
+      '',
+      gitBlobSha1: '82f0682f7cfa594660d7fd86ca9c635b05f2b572',
+    ),
   ],
 );
 
@@ -252,10 +496,28 @@ const PhononModel phonon_hindi40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: 'a9152e8298e57ebc3a00973d1424aff0b5e74699'),
-    PhononModelFile('default-voice.safetensors', 256136, 'af8452079ab3e69f60509e8d7467129c7a883abff54fdea822f1811880e07b80'),
-    PhononModelFile('model.q8.gguf', 74553568, '8c4f4ebd57b30003033bfb8734de8fbdb293594440148d8e5136a20e8ffb2baa'),
-    PhononModelFile('tokenizer.json', 295103, '', gitBlobSha1: '0fed58be9ddb3c1b430d6d0d9dd1f8bca6bc982f'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: 'a9152e8298e57ebc3a00973d1424aff0b5e74699',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      'af8452079ab3e69f60509e8d7467129c7a883abff54fdea822f1811880e07b80',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      '8c4f4ebd57b30003033bfb8734de8fbdb293594440148d8e5136a20e8ffb2baa',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      295103,
+      '',
+      gitBlobSha1: '0fed58be9ddb3c1b430d6d0d9dd1f8bca6bc982f',
+    ),
   ],
 );
 
@@ -269,10 +531,28 @@ const PhononModel phonon_japanese40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: 'b160fd49b31d753bd89ecb40f422b025197187d0'),
-    PhononModelFile('default-voice.safetensors', 256136, 'd78325a8091467452e3fa10c0e645e4aa555ebbb524c5a0932fb466a9358e977'),
-    PhononModelFile('model.q8.gguf', 74553568, 'c791ed85beb759c55c408d9669c0539a2db44ba8238edbbe1c2d5ecc5dee9a6a'),
-    PhononModelFile('tokenizer.json', 274199, '', gitBlobSha1: '62325a1d11dc01a66feab5352bc1f96573662f2c'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: 'b160fd49b31d753bd89ecb40f422b025197187d0',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      'd78325a8091467452e3fa10c0e645e4aa555ebbb524c5a0932fb466a9358e977',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      'c791ed85beb759c55c408d9669c0539a2db44ba8238edbbe1c2d5ecc5dee9a6a',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      274199,
+      '',
+      gitBlobSha1: '62325a1d11dc01a66feab5352bc1f96573662f2c',
+    ),
   ],
 );
 
@@ -286,12 +566,48 @@ const PhononModel phonon_korean40m = PhononModel(
   gated: true,
   weights: 'model.q8.gguf',
   files: [
-    PhononModelFile('config.json', 4241, '', gitBlobSha1: 'b71ec4ed93696461d3f1c9453d821cc1a8a5ff5f'),
-    PhononModelFile('default-voice.safetensors', 256136, '4a76e3455ff366269fa6f9ea7ba0863f1da29bee12cfc2db7b639d3ebeef6736'),
-    PhononModelFile('model.q8.gguf', 74553568, 'd873673cb6e17503d4f64e4ce42454075b8ff661954233c397894f0e976d6151'),
-    PhononModelFile('tokenizer.json', 276637, '', gitBlobSha1: 'd7b7e3bd0471f444612e18b0d137d0fa62b8b836'),
+    PhononModelFile(
+      'config.json',
+      4241,
+      '',
+      gitBlobSha1: 'b71ec4ed93696461d3f1c9453d821cc1a8a5ff5f',
+    ),
+    PhononModelFile(
+      'default-voice.safetensors',
+      256136,
+      '4a76e3455ff366269fa6f9ea7ba0863f1da29bee12cfc2db7b639d3ebeef6736',
+    ),
+    PhononModelFile(
+      'model.q8.gguf',
+      74553568,
+      'd873673cb6e17503d4f64e4ce42454075b8ff661954233c397894f0e976d6151',
+    ),
+    PhononModelFile(
+      'tokenizer.json',
+      276637,
+      '',
+      gitBlobSha1: 'd7b7e3bd0471f444612e18b0d137d0fa62b8b836',
+    ),
   ],
 );
 
 /// Every model of the catalog.
-const List<PhononModel> phononModelCatalog = [phonon_multilingual40m, phonon_english31m, phonon_english40m, phonon_french40m, phonon_german40m, phonon_spanish40m, phonon_portuguese40m, phonon_italian40m, phonon_dutch40m, phonon_polish40m, phonon_swedish40m, phonon_norwegian40m, phonon_finnish40m, phonon_arabic40m, phonon_hindi40m, phonon_japanese40m, phonon_korean40m];
+const List<PhononModel> phononModelCatalog = [
+  phonon_multilingual40m,
+  phonon_english31m,
+  phonon_english40m,
+  phonon_french40m,
+  phonon_german40m,
+  phonon_spanish40m,
+  phonon_portuguese40m,
+  phonon_italian40m,
+  phonon_dutch40m,
+  phonon_polish40m,
+  phonon_swedish40m,
+  phonon_norwegian40m,
+  phonon_finnish40m,
+  phonon_arabic40m,
+  phonon_hindi40m,
+  phonon_japanese40m,
+  phonon_korean40m,
+];

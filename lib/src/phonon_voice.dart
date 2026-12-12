@@ -50,9 +50,9 @@ class PhononVoice {
 
   /// Every voice of the catalog whose language is [language].
   static List<PhononVoice> inLanguage(String language) => [
-        for (final voice in phononVoiceCatalog)
-          if (voice.language == language) voice,
-      ];
+    for (final voice in phononVoiceCatalog)
+      if (voice.language == language) voice,
+  ];
 
   /// The voice with this catalog [id] (`Tek4tJXiX6_yvXq7`), or `null`.
   static PhononVoice? byId(String id) {

@@ -16,8 +16,8 @@ import 'phonon_voice_catalog.g.dart'
 
 /// Reports download progress: files done, files total, the file being
 /// fetched and its progress (0.0 to 1.0).
-typedef DownloadProgressCallback = void Function(
-    int completed, int total, String file, double progress);
+typedef DownloadProgressCallback =
+    void Function(int completed, int total, String file, double progress);
 
 /// A downloaded file did not match the hash pinned for it.
 class PhononCorruptDownloadException implements Exception {
@@ -28,7 +28,8 @@ class PhononCorruptDownloadException implements Exception {
   final String actual;
 
   @override
-  String toString() => 'PhononCorruptDownloadException: $file has SHA-256 '
+  String toString() =>
+      'PhononCorruptDownloadException: $file has SHA-256 '
       '$actual, expected $expected';
 }
 
@@ -127,28 +128,24 @@ class PhononModelManager {
     PhononModel model, {
     String? token,
     DownloadProgressCallback? onProgress,
-  }) =>
-      runOnce(
-        'checkpoint:${model.id}',
-        () async {
-          if (await isDownloaded(model)) return checkpointDir(model);
-          final dir = await checkpointDir(model);
-          await dir.create(recursive: true);
-          final total = model.files.length;
-          for (var i = 0; i < total; i++) {
-            final file = model.files[i];
-            await _downloadFile(
-              model.repoId,
-              model.revision,
-              file,
-              File('${dir.path}/${file.path}'),
-              token ?? accessToken,
-              (progress) => onProgress?.call(i, total, file.path, progress),
-            );
-          }
-          return dir;
-        },
+  }) => runOnce('checkpoint:${model.id}', () async {
+    if (await isDownloaded(model)) return checkpointDir(model);
+    final dir = await checkpointDir(model);
+    await dir.create(recursive: true);
+    final total = model.files.length;
+    for (var i = 0; i < total; i++) {
+      final file = model.files[i];
+      await _downloadFile(
+        model.repoId,
+        model.revision,
+        file,
+        File('${dir.path}/${file.path}'),
+        token ?? accessToken,
+        (progress) => onProgress?.call(i, total, file.path, progress),
       );
+    }
+    return dir;
+  });
 
   /// Copies a checkpoint bundled in the app's assets to the cache, when the
   /// asset folder [assetDir] holds every file of [model]. Returns `null` when
@@ -164,10 +161,9 @@ class PhononModelManager {
       await dir.create(recursive: true);
       for (final file in model.files) {
         final data = await rootBundle.load('$prefix${file.path}');
-        await File('${dir.path}/${file.path}').writeAsBytes(
-          data.buffer.asUint8List(),
-          flush: true,
-        );
+        await File(
+          '${dir.path}/${file.path}',
+        ).writeAsBytes(data.buffer.asUint8List(), flush: true);
       }
       return dir;
     }
@@ -188,8 +184,7 @@ class PhononModelManager {
       model,
       token: token,
       onProgress: onProgress,
-    ))
-        .path;
+    )).path;
   }
 
   /// Copies the Core ML bundle in asset folder [assetDir] to the cache and
@@ -200,45 +195,44 @@ class PhononModelManager {
   /// and every file it lists, at the same relative paths.
   Future<String> installCoreMLBundle({
     String assetDir = defaultCoreMLAssetDir,
-  }) =>
-      runOnce('coreml:$assetDir', () async {
-        final prefix = _assetPrefixes(assetDir);
-        final raw = await rootBundle.loadString('${prefix}bundle.json');
-        final manifest = json.decode(raw) as Map;
-        // `built` changes on every export, so an installed copy can tell it is old.
-        final built = manifest['built'] ?? 'bundle';
-        final dir = Directory('${(await cacheRoot).path}/coreml/$built');
-        // bundle.json does not list itself: write it too.
-        final entries = [
-          for (final file in manifest['files'] as List)
-            _BundleFile(file['path'] as String, (file['size'] as num).toInt()),
-          _BundleFile('bundle.json', utf8.encode(raw).length),
-        ];
-        final marker = File('${dir.path}/$coreMLMarker');
-        if (await marker.exists() &&
-            await marker.readAsString() == 'ok' &&
-            await _bundleIsIntact(dir, entries)) {
-          return dir.path;
-        }
-        await dir.create(recursive: true);
-        for (final entry in entries) {
-          final bytes = entry.path == 'bundle.json'
-              ? utf8.encode(raw)
-              : (await rootBundle.load('$prefix${entry.path}'))
-                  .buffer
-                  .asUint8List();
-          final target = File('${dir.path}/${entry.path}');
-          await target.parent.create(recursive: true);
-          await target.writeAsBytes(bytes, flush: true);
-        }
-        if (!await _bundleIsIntact(dir, entries)) {
-          throw PhononException(
-            'The Core ML bundle in assets "$assetDir" does not match its bundle.json',
-          );
-        }
-        await marker.writeAsString('ok');
-        return dir.path;
-      });
+  }) => runOnce('coreml:$assetDir', () async {
+    final prefix = _assetPrefixes(assetDir);
+    final raw = await rootBundle.loadString('${prefix}bundle.json');
+    final manifest = json.decode(raw) as Map;
+    // `built` changes on every export, so an installed copy can tell it is old.
+    final built = manifest['built'] ?? 'bundle';
+    final dir = Directory('${(await cacheRoot).path}/coreml/$built');
+    // bundle.json does not list itself: write it too.
+    final entries = [
+      for (final file in manifest['files'] as List)
+        _BundleFile(file['path'] as String, (file['size'] as num).toInt()),
+      _BundleFile('bundle.json', utf8.encode(raw).length),
+    ];
+    final marker = File('${dir.path}/$coreMLMarker');
+    if (await marker.exists() &&
+        await marker.readAsString() == 'ok' &&
+        await _bundleIsIntact(dir, entries)) {
+      return dir.path;
+    }
+    await dir.create(recursive: true);
+    for (final entry in entries) {
+      final bytes = entry.path == 'bundle.json'
+          ? utf8.encode(raw)
+          : (await rootBundle.load(
+              '$prefix${entry.path}',
+            )).buffer.asUint8List();
+      final target = File('${dir.path}/${entry.path}');
+      await target.parent.create(recursive: true);
+      await target.writeAsBytes(bytes, flush: true);
+    }
+    if (!await _bundleIsIntact(dir, entries)) {
+      throw PhononException(
+        'The Core ML bundle in assets "$assetDir" does not match its bundle.json',
+      );
+    }
+    await marker.writeAsString('ok');
+    return dir.path;
+  });
 
   static Future<bool> _bundleIsIntact(
     Directory dir,
@@ -255,9 +249,7 @@ class PhononModelManager {
 
   /// Returns the folder to load on iOS and macOS: the bundled Core ML
   /// bundle, installed into the cache.
-  Future<String> coreMLPath({
-    String assetDir = defaultCoreMLAssetDir,
-  }) =>
+  Future<String> coreMLPath({String assetDir = defaultCoreMLAssetDir}) =>
       installCoreMLBundle(assetDir: assetDir);
 
   /// Returns the folder to load on this platform for [model]: the Core ML
@@ -320,8 +312,9 @@ class PhononModelManager {
 
   /// Deletes an installed catalog voice. Returns the bytes freed.
   Future<int> deleteVoice(PhononVoice voice, PhononModel model) async {
-    final file =
-        File('${(await voicesDir(model)).path}/${voice.name}.safetensors');
+    final file = File(
+      '${(await voicesDir(model)).path}/${voice.name}.safetensors',
+    );
     if (!await file.exists()) return 0;
     final bytes = await file.length();
     await file.delete();
@@ -352,10 +345,11 @@ class PhononModelManager {
   @visibleForTesting
   Future<T> runOnce<T>(String key, Future<T> Function() task) async =>
       await (_inflight[key] ??= task().whenComplete(() {
-        // A block on purpose: whenComplete awaits a Future its callback
-        // returns, and remove() would return this very one.
-        _inflight.remove(key);
-      })) as T;
+            // A block on purpose: whenComplete awaits a Future its callback
+            // returns, and remove() would return this very one.
+            _inflight.remove(key);
+          }))
+          as T;
 
   /// Fetches [file] of a Hugging Face repo at [revision] into [target],
   /// checked against its SHA-256. Returns `false` if [target] was already
@@ -412,7 +406,10 @@ class PhononModelManager {
     if (mismatch != null) {
       await part.delete();
       throw PhononCorruptDownloadException(
-          file.path, mismatch.expected, mismatch.actual);
+        file.path,
+        mismatch.expected,
+        mismatch.actual,
+      );
     }
     await part.rename(target.path);
     return true;

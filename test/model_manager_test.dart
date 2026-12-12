@@ -10,10 +10,14 @@ void main() {
       addTearDown(() => dir.delete(recursive: true));
       final empty = File('${dir.path}/empty')..writeAsStringSync('');
       final hello = File('${dir.path}/hello')..writeAsStringSync('hello\n');
-      expect(await PhononModelManager.gitBlobSha1(empty),
-          'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391');
-      expect(await PhononModelManager.gitBlobSha1(hello),
-          'ce013625030ba8dba906f756967f9e9ca394464a');
+      expect(
+        await PhononModelManager.gitBlobSha1(empty),
+        'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391',
+      );
+      expect(
+        await PhononModelManager.gitBlobSha1(hello),
+        'ce013625030ba8dba906f756967f9e9ca394464a',
+      );
     });
   });
 

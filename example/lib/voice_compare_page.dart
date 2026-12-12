@@ -42,8 +42,8 @@ const _sources = [
 
 /// One timed utterance.
 class _Take {
-  const _Take(this.firstAudioMs, this.generatedMs, this.untilPlayMs,
-      this.audioSeconds);
+  const _Take(
+      this.firstAudioMs, this.generatedMs, this.untilPlayMs, this.audioSeconds);
 
   /// From the call to the first chunk of audio, as the runtime measures it.
   final double firstAudioMs;
@@ -279,8 +279,7 @@ class _VoiceComparePageState extends State<VoiceComparePage> {
                           _LineButton(
                             line: line,
                             take: _takes[(voice.name, line)],
-                            onPressed:
-                                ready ? () => _speak(voice, line) : null,
+                            onPressed: ready ? () => _speak(voice, line) : null,
                           ),
                       ],
                     ),

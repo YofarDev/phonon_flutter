@@ -75,33 +75,33 @@ class PhononEngine {
 
   /// Speaks in [voice], one of [voices], from the next utterance on.
   void setVoice(String voice) => _checkDisposed(() {
-        if (!_b.setVoice(_h, voice)) throw PhononException(_b.lastError(_h));
-      });
+    if (!_b.setVoice(_h, voice)) throw PhononException(_b.lastError(_h));
+  });
 
   /// Adds the voice file at [path] under [name], replacing a voice of that
   /// name. The file can come from the voice catalog or Gradium Studio; one
   /// made for another model is refused. Not supported on Core ML bundles, nor
   /// by the v0.8.4 runtime this plugin ships (it throws [UnsupportedError]).
   void addVoice(String name, String path) => _checkDisposed(() {
-        if (!_b.addVoice(_h, name, path)) {
-          throw UnsupportedError('This build of the runtime cannot add voices');
-        }
-      });
+    if (!_b.addVoice(_h, name, path)) {
+      throw UnsupportedError('This build of the runtime cannot add voices');
+    }
+  });
 
   /// Normalizes text as [language] from the next utterance on, with no reload.
   void setLanguage(PhononLanguage language) => _checkDisposed(() {
-        if (!_b.setLanguage(_h, language.code)) {
-          throw PhononException(_b.lastError(_h));
-        }
-      });
+    if (!_b.setLanguage(_h, language.code)) {
+      throw PhononException(_b.lastError(_h));
+    }
+  });
 
   /// Samples at [temperature] from the next utterance on: higher varies more,
   /// 0 removes the randomness.
   void setTemperature(double temperature) => _checkDisposed(() {
-        if (!_b.setTemperature(_h, temperature)) {
-          throw PhononException(_b.lastError(_h));
-        }
-      });
+    if (!_b.setTemperature(_h, temperature)) {
+      throw PhononException(_b.lastError(_h));
+    }
+  });
 
   /// Seeds the sampling until it is set again: on the same device and model,
   /// the same seed gives the same audio.
@@ -145,10 +145,13 @@ class PhononEngine {
   /// Synthesizes [text] into a whole [TTSResult], with its [GenerationStats].
   ({TTSResult audio, GenerationStats stats}) synthesize(String text) {
     final chunks = <Float32List>[];
-    final stats = speak(text, onAudio: (chunk) {
-      chunks.add(chunk);
-      return true;
-    });
+    final stats = speak(
+      text,
+      onAudio: (chunk) {
+        chunks.add(chunk);
+        return true;
+      },
+    );
     return (audio: _join(chunks), stats: stats);
   }
 

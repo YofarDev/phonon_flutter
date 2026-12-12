@@ -43,8 +43,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('speak')));
-    final spoken = await waitForStatus(
-        tester, (s) => s == 'Playing...' || s == 'Error.');
+    final spoken =
+        await waitForStatus(tester, (s) => s == 'Playing...' || s == 'Error.');
     expect(spoken, 'Playing...', reason: 'synthesis failed');
     final stats =
         tester.widget<Text>(find.byKey(const Key('stats'))).data ?? '';

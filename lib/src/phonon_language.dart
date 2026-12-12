@@ -32,14 +32,13 @@ enum PhononLanguage {
   final String nativeName;
 
   static PhononLanguage fromCode(String code) => values.firstWhere(
-        (l) => l.code == code,
-        orElse: () =>
-            throw ArgumentError.value(code, 'code', 'Unknown language'),
-      );
+    (l) => l.code == code,
+    orElse: () => throw ArgumentError.value(code, 'code', 'Unknown language'),
+  );
 
   /// The languages of [model], from the codes its config lists.
   static List<PhononLanguage> of(PhononModel model) => [
-        for (final code in model.languages)
-          if (values.any((l) => l.code == code)) fromCode(code),
-      ];
+    for (final code in model.languages)
+      if (values.any((l) => l.code == code)) fromCode(code),
+  ];
 }

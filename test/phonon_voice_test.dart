@@ -14,19 +14,26 @@ void main() {
         final genders = PhononVoice.inLanguage(code).map((v) => v.gender);
         expect(genders, containsAll(['male', 'female']), reason: code);
       }
-      expect(
-          PhononVoice.inLanguage('fr').map((v) => v.locale).toSet(), {'fr-fr'});
+      expect(PhononVoice.inLanguage('fr').map((v) => v.locale).toSet(), {
+        'fr-fr',
+      });
     });
 
     test('pins every voice to a hash and a file name', () {
       final names = <String>{};
       for (final voice in phononVoiceCatalog) {
-        expect(voice.sha256, matches(RegExp(r'^[0-9a-f]{64}$')),
-            reason: voice.name);
+        expect(
+          voice.sha256,
+          matches(RegExp(r'^[0-9a-f]{64}$')),
+          reason: voice.name,
+        );
         expect(voice.bytes, greaterThan(0));
         expect(voice.path, 'voices/${voice.id}.safetensors');
-        expect(names.add(voice.name), isTrue,
-            reason: 'duplicate name ${voice.name}');
+        expect(
+          names.add(voice.name),
+          isTrue,
+          reason: 'duplicate name ${voice.name}',
+        );
       }
     });
 

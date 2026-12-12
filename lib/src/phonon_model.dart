@@ -2,8 +2,12 @@ import 'phonon_model_catalog.g.dart';
 
 /// A file of a model's checkpoint folder on Hugging Face.
 class PhononModelFile {
-  const PhononModelFile(this.path, this.bytes, this.sha256,
-      {this.gitBlobSha1 = ''});
+  const PhononModelFile(
+    this.path,
+    this.bytes,
+    this.sha256, {
+    this.gitBlobSha1 = '',
+  });
 
   /// Path inside the model folder.
   final String path;
@@ -121,9 +125,9 @@ class PhononModel {
 
   /// The models that speak [language] (a code such as `fr`).
   static List<PhononModel> forLanguage(String language) => [
-        for (final m in all)
-          if (m.languages.contains(language)) m,
-      ];
+    for (final m in all)
+      if (m.languages.contains(language)) m,
+  ];
 
   /// Download size in bytes.
   int get bytes => files.fold(0, (sum, f) => sum + f.bytes);

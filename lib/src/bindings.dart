@@ -42,97 +42,78 @@ final class PttsResultStruct extends Struct {
   external double totalMs;
 }
 
-typedef PttsFrameFnNative = Bool Function(
-  Pointer<Float> pcm,
-  IntPtr n,
-  Pointer<Void> user,
-);
+typedef PttsFrameFnNative =
+    Bool Function(Pointer<Float> pcm, IntPtr n, Pointer<Void> user);
 
-typedef _NewNative = Pointer<Void> Function(
-  Pointer<Utf8> dir,
-  Uint32 unit,
-  Pointer<Utf8> lang,
-);
-typedef _NewDart = Pointer<Void> Function(
-  Pointer<Utf8> dir,
-  int unit,
-  Pointer<Utf8> lang,
-);
-typedef _SpeakNative = Bool Function(
-  Pointer<Void> h,
-  Pointer<Utf8> text,
-  Pointer<NativeFunction<PttsFrameFnNative>> cb,
-  Pointer<Void> user,
-  Pointer<PttsResultStruct> out,
-);
-typedef _SpeakDart = bool Function(
-  Pointer<Void> h,
-  Pointer<Utf8> text,
-  Pointer<NativeFunction<PttsFrameFnNative>> cb,
-  Pointer<Void> user,
-  Pointer<PttsResultStruct> out,
-);
+typedef _NewNative =
+    Pointer<Void> Function(Pointer<Utf8> dir, Uint32 unit, Pointer<Utf8> lang);
+typedef _NewDart =
+    Pointer<Void> Function(Pointer<Utf8> dir, int unit, Pointer<Utf8> lang);
+typedef _SpeakNative =
+    Bool Function(
+      Pointer<Void> h,
+      Pointer<Utf8> text,
+      Pointer<NativeFunction<PttsFrameFnNative>> cb,
+      Pointer<Void> user,
+      Pointer<PttsResultStruct> out,
+    );
+typedef _SpeakDart =
+    bool Function(
+      Pointer<Void> h,
+      Pointer<Utf8> text,
+      Pointer<NativeFunction<PttsFrameFnNative>> cb,
+      Pointer<Void> user,
+      Pointer<PttsResultStruct> out,
+    );
 typedef _StringNative = Pointer<Utf8> Function(Pointer<Void> h);
 typedef _StringDart = Pointer<Utf8> Function(Pointer<Void> h);
 typedef _SetStringNative = Bool Function(Pointer<Void> h, Pointer<Utf8> value);
 typedef _SetStringDart = bool Function(Pointer<Void> h, Pointer<Utf8> value);
-typedef _AddVoiceNative = Bool Function(
-  Pointer<Void> h,
-  Pointer<Utf8> name,
-  Pointer<Utf8> path,
-);
-typedef _AddVoiceDart = bool Function(
-  Pointer<Void> h,
-  Pointer<Utf8> name,
-  Pointer<Utf8> path,
-);
-typedef _SetTemperatureNative = Bool Function(
-    Pointer<Void> h, Float temperature);
-typedef _SetTemperatureDart = bool Function(
-    Pointer<Void> h, double temperature);
+typedef _AddVoiceNative =
+    Bool Function(Pointer<Void> h, Pointer<Utf8> name, Pointer<Utf8> path);
+typedef _AddVoiceDart =
+    bool Function(Pointer<Void> h, Pointer<Utf8> name, Pointer<Utf8> path);
+typedef _SetTemperatureNative =
+    Bool Function(Pointer<Void> h, Float temperature);
+typedef _SetTemperatureDart =
+    bool Function(Pointer<Void> h, double temperature);
 typedef _SetSeedNative = Void Function(Pointer<Void> h, Uint64 seed);
 typedef _SetSeedDart = void Function(Pointer<Void> h, int seed);
-typedef _SetEnvNative = Int32 Function(
-  Pointer<Utf8> name,
-  Pointer<Utf8> value,
-  Int32 overwrite,
-);
-typedef _SetEnvDart = int Function(
-  Pointer<Utf8> name,
-  Pointer<Utf8> value,
-  int overwrite,
-);
+typedef _SetEnvNative =
+    Int32 Function(Pointer<Utf8> name, Pointer<Utf8> value, Int32 overwrite);
+typedef _SetEnvDart =
+    int Function(Pointer<Utf8> name, Pointer<Utf8> value, int overwrite);
 
 /// The runtime's C functions, looked up once per isolate.
 class PttsBindings {
   PttsBindings._(this._lib)
-      : _new = _lib.lookupFunction<_NewNative, _NewDart>('ptts_new'),
-        _speak = _lib.lookupFunction<_SpeakNative, _SpeakDart>('ptts_speak'),
-        _voices =
-            _lib.lookupFunction<_StringNative, _StringDart>('ptts_voices'),
-        _setVoice = _lib.lookupFunction<_SetStringNative, _SetStringDart>(
-          'ptts_set_voice',
-        ),
-        _setLanguage = _lib.lookupFunction<_SetStringNative, _SetStringDart>(
-          'ptts_set_language',
-        ),
-        _languages = _lib.lookupFunction<_StringNative, _StringDart>(
-          'ptts_languages',
-        ),
-        _setTemperature =
-            _lib.lookupFunction<_SetTemperatureNative, _SetTemperatureDart>(
-                'ptts_set_temperature'),
-        _setSeed = _lib.lookupFunction<_SetSeedNative, _SetSeedDart>(
-          'ptts_set_seed',
-        ),
-        _lastError = _lib.lookupFunction<_StringNative, _StringDart>(
-          'ptts_last_error',
-        ),
-        _free = _lib.lookupFunction<
+    : _new = _lib.lookupFunction<_NewNative, _NewDart>('ptts_new'),
+      _speak = _lib.lookupFunction<_SpeakNative, _SpeakDart>('ptts_speak'),
+      _voices = _lib.lookupFunction<_StringNative, _StringDart>('ptts_voices'),
+      _setVoice = _lib.lookupFunction<_SetStringNative, _SetStringDart>(
+        'ptts_set_voice',
+      ),
+      _setLanguage = _lib.lookupFunction<_SetStringNative, _SetStringDart>(
+        'ptts_set_language',
+      ),
+      _languages = _lib.lookupFunction<_StringNative, _StringDart>(
+        'ptts_languages',
+      ),
+      _setTemperature = _lib
+          .lookupFunction<_SetTemperatureNative, _SetTemperatureDart>(
+            'ptts_set_temperature',
+          ),
+      _setSeed = _lib.lookupFunction<_SetSeedNative, _SetSeedDart>(
+        'ptts_set_seed',
+      ),
+      _lastError = _lib.lookupFunction<_StringNative, _StringDart>(
+        'ptts_last_error',
+      ),
+      _free = _lib
+          .lookupFunction<
             Void Function(Pointer<Void>),
-            void Function(
-              Pointer<Void>,
-            )>('ptts_free');
+            void Function(Pointer<Void>)
+          >('ptts_free');
 
   static PttsBindings? _instance;
 
@@ -219,16 +200,9 @@ class PttsBindings {
     Pointer<NativeFunction<PttsFrameFnNative>> cb,
     Pointer<Void> user,
     Pointer<PttsResultStruct> out,
-  ) =>
-      using(
-        (arena) => _speak(
-          h,
-          text.toNativeUtf8(allocator: arena),
-          cb,
-          user,
-          out,
-        ),
-      );
+  ) => using(
+    (arena) => _speak(h, text.toNativeUtf8(allocator: arena), cb, user, out),
+  );
 
   /// The voices, copied out of the NUL-separated list the runtime lends.
   List<String> voices(Pointer<Void> h) => nulListToStrings(_voices(h));

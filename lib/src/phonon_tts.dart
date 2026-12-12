@@ -134,21 +134,23 @@ class PhononTTS {
   }
 
   bool _hasVoiceOf(PhononLanguage language) => phononVoiceCatalog.any(
-        (v) => v.language == language.code && _worker!.voices.contains(v.name),
-      );
+    (v) => v.language == language.code && _worker!.voices.contains(v.name),
+  );
 
   /// Loads the model in the worker. Queues nothing, so it is safe to call
   /// from inside a queued call (see [addVoice]).
   Future<void> _load(String modelDir, PhononLanguage language) async {
     final worker = await _Worker.spawn(threads: threads);
     try {
-      final info = await worker.request([
-        'load',
-        modelDir,
-        (computeUnit ?? defaultComputeUnit).value,
-        language.code,
-        threads,
-      ]) as Map;
+      final info =
+          await worker.request([
+                'load',
+                modelDir,
+                (computeUnit ?? defaultComputeUnit).value,
+                language.code,
+                threads,
+              ])
+              as Map;
       worker.voices = List.unmodifiable(info['voices'] as List);
       worker.languages = List.unmodifiable(info['languages'] as List);
     } catch (_) {
@@ -172,24 +174,23 @@ class PhononTTS {
   Future<void> addVoice(
     PhononVoice voice, {
     void Function(double progress)? onProgress,
-  }) =>
-      _enqueue(() async {
-        if (_worker == null) throw StateError('PhononTTS is not initialized');
-        if (Platform.isIOS || Platform.isMacOS) {
-          throw UnsupportedError(
-            'On iOS and macOS the voices come with the Core ML bundle: export it '
-            'with this voice (scripts/export_coreml.sh --voices)',
-          );
-        }
-        await PhononModelManager.instance.installVoice(
-          voice,
-          _checkpointModel,
-          onProgress: onProgress,
-        );
-        await _reload();
-        await _requireWorker().request(['setVoice', voice.name]);
-        _voice = voice.name;
-      });
+  }) => _enqueue(() async {
+    if (_worker == null) throw StateError('PhononTTS is not initialized');
+    if (Platform.isIOS || Platform.isMacOS) {
+      throw UnsupportedError(
+        'On iOS and macOS the voices come with the Core ML bundle: export it '
+        'with this voice (scripts/export_coreml.sh --voices)',
+      );
+    }
+    await PhononModelManager.instance.installVoice(
+      voice,
+      _checkpointModel,
+      onProgress: onProgress,
+    );
+    await _reload();
+    await _requireWorker().request(['setVoice', voice.name]);
+    _voice = voice.name;
+  });
 
   /// The model a checkpoint folder was downloaded for.
   PhononModel get _checkpointModel {
@@ -219,32 +220,32 @@ class PhononTTS {
 
   /// Speaks in [voice], one of [voices], from the next utterance on.
   Future<void> setVoice(String voice) => _enqueue(() async {
-        if (_voice == voice) return;
-        await _requireWorker().request(['setVoice', voice]);
-        _voice = voice;
-      });
+    if (_voice == voice) return;
+    await _requireWorker().request(['setVoice', voice]);
+    _voice = voice;
+  });
 
   /// Normalizes text as [language] from the next utterance on, with no reload.
   /// Pair it with a voice of that language.
   Future<void> setLanguage(PhononLanguage language) => _enqueue(() async {
-        if (_language == language) return;
-        await _requireWorker().request(['setLanguage', language.code]);
-        _language = language;
-      });
+    if (_language == language) return;
+    await _requireWorker().request(['setLanguage', language.code]);
+    _language = language;
+  });
 
   /// Samples at [temperature] from the next utterance on: higher varies more,
   /// 0 removes the randomness.
   Future<void> setTemperature(double temperature) => _enqueue(() async {
-        await _requireWorker().request(['setTemperature', temperature]);
-        _temperature = temperature;
-      });
+    await _requireWorker().request(['setTemperature', temperature]);
+    _temperature = temperature;
+  });
 
   /// Seeds the sampling until it is set again: on the same device and model,
   /// the same seed gives the same audio.
   Future<void> setSeed(int seed) => _enqueue(() async {
-        await _requireWorker().request(['setSeed', seed]);
-        _seed = seed;
-      });
+    await _requireWorker().request(['setSeed', seed]);
+    _seed = seed;
+  });
 
   /// Synthesizes [text] and returns the whole utterance.
   ///
@@ -292,15 +293,18 @@ class PhononTTS {
             if (!finished) {
               controller.add(
                 TTSResult(
-                    audioData: chunk as Float32List, sampleRate: sampleRate),
+                  audioData: chunk as Float32List,
+                  sampleRate: sampleRate,
+                ),
               );
             }
           });
           try {
             final w = _requireWorker();
             worker = w;
-            lastStats = await w.request(['speak', text, chunks.sendPort])
-                as GenerationStats;
+            lastStats =
+                await w.request(['speak', text, chunks.sendPort])
+                    as GenerationStats;
             await finish();
           } catch (e, s) {
             finished = true;
@@ -452,11 +456,14 @@ void _phononWorker(SendPort toMain) {
         case 'speak':
           final chunks = message[2] as SendPort;
           stopFlag.value = 0;
-          final stats = engine!.speak(message[1] as String, onAudio: (chunk) {
-            if (stopFlag.value != 0) return false;
-            chunks.send(chunk);
-            return true;
-          });
+          final stats = engine!.speak(
+            message[1] as String,
+            onAudio: (chunk) {
+              if (stopFlag.value != 0) return false;
+              chunks.send(chunk);
+              return true;
+            },
+          );
           reply.send([
             'ok',
             GenerationStats(

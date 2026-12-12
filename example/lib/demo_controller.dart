@@ -40,8 +40,7 @@ class SynthesisStats {
       audioSeconds == 0 ? 0 : (generatedMs / 1000) / audioSeconds;
 
   @override
-  String toString() =>
-      'First audio ${firstAudioMs.toStringAsFixed(0)} ms | '
+  String toString() => 'First audio ${firstAudioMs.toStringAsFixed(0)} ms | '
       'sound after $untilSoundMs ms | '
       'generated ${generatedMs.toStringAsFixed(0)} ms | '
       'audio ${audioSeconds.toStringAsFixed(2)} s | '
@@ -161,7 +160,8 @@ class DemoController extends ChangeNotifier {
   PhononModel _preferredModel(PhononLanguage language) {
     final models = PhononModel.forLanguage(language.code);
     final usable = models.where(isAvailable).toList();
-    final own = usable.where((m) => m.languages.length == 1 && m.id.contains('40m'));
+    final own =
+        usable.where((m) => m.languages.length == 1 && m.id.contains('40m'));
     return own.firstOrNull ?? usable.firstOrNull ?? models.last;
   }
 
@@ -216,12 +216,10 @@ class DemoController extends ChangeNotifier {
           'सवाल नंबर 7, 500 अंकों के लिए: नेपोलियन बोनापार्ट को किस साल सम्राट '
               'का ताज पहनाया गया?\n'
               'और यह सही जवाब है! शाबाश, कम से कम एक बार।',
-        PhononLanguage.japanese =>
-          '第7問、500ポイント：ナポレオン・ボナパルトが皇帝に即位したのは何年でしょう？\n'
-              '正解です！今回だけは、お見事。',
-        PhononLanguage.korean =>
-          '7번 문제, 500점: 나폴레옹 보나파르트가 황제로 즉위한 해는 언제일까요?\n'
-              '정답입니다! 이번만큼은 잘했어요.',
+        PhononLanguage.japanese => '第7問、500ポイント：ナポレオン・ボナパルトが皇帝に即位したのは何年でしょう？\n'
+            '正解です！今回だけは、お見事。',
+        PhononLanguage.korean => '7번 문제, 500점: 나폴레옹 보나파르트가 황제로 즉위한 해는 언제일까요?\n'
+            '정답입니다! 이번만큼은 잘했어요.',
         _ => 'Question number 7, for 500 points: in what year was Napoleon '
             'Bonaparte crowned emperor?\nAnd that is the right answer! '
             'Well done, for once.',
@@ -306,8 +304,9 @@ class DemoController extends ChangeNotifier {
           if (assets.contains('${entry.value}/bundle.json')) {
             available.add(entry.key);
             downloaded.add(entry.key);
-            final manifest = json.decode(await rootBundle
-                .loadString('${entry.value}/bundle.json')) as Map;
+            final manifest = json.decode(
+                    await rootBundle.loadString('${entry.value}/bundle.json'))
+                as Map;
             bundleVoices[entry.key] =
                 List<String>.from(manifest['voices'] as List);
           }
@@ -328,7 +327,8 @@ class DemoController extends ChangeNotifier {
       if (!available.contains(_model.id) && available.isNotEmpty) {
         _model = _preferredModel(_language);
       }
-      if (_voice == null || !voices.any((v) => v.name == _voice && canSpeak(v))) {
+      if (_voice == null ||
+          !voices.any((v) => v.name == _voice && canSpeak(v))) {
         _applyLanguageDefaults();
       }
     });
@@ -442,8 +442,7 @@ class DemoController extends ChangeNotifier {
       final entry = PhononVoice.byName(voice);
       if (!tts.voices.contains(voice) && entry != null && !apple) {
         _set(() => _status = 'Downloading the voice $voice...');
-        await tts.addVoice(entry,
-            onProgress: (p) => _set(() => _progress = p));
+        await tts.addVoice(entry, onProgress: (p) => _set(() => _progress = p));
         _set(() => _progress = null);
       } else {
         await tts.setVoice(voice);

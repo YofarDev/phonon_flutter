@@ -9,6 +9,7 @@ Usage: scripts/gen_voice_catalog.py [revision]
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import urllib.request
 
@@ -66,6 +67,7 @@ def main():
     out += ["];", ""]
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(out))
+    subprocess.run(["dart", "format", OUT], check=True)
     print(f"wrote {len(rows)} voices to {os.path.normpath(OUT)} ({sum(len(fetch(r['filename'])) for r in rows)} bytes)")
 
 

@@ -1,3 +1,10 @@
+phonon_flutter
+Copyright 2026 YofarDev
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+---
+
 This plugin bundles the Phonon runtime (ptts-ffi 0.8.4) built from
 https://github.com/gradium-ai/xn-ptts at tag v0.8.4.
 

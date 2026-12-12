@@ -68,8 +68,7 @@ class ModelSection extends StatelessWidget {
                 ),
             ],
             selected: {c.model},
-            onSelectionChanged:
-                c.busy ? null : (s) => c.selectModel(s.first),
+            onSelectionChanged: c.busy ? null : (s) => c.selectModel(s.first),
           ),
         ),
         const SizedBox(height: 8),

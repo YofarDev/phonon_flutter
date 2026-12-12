@@ -37,16 +37,21 @@ void main() {
 
     test('is found by id', () {
       expect(PhononModel.byId('phonon-31m-en'), PhononModel.english31m);
-      expect(PhononModel.byId('phonon-40m-multilingual'),
-          PhononModel.multilingual40m);
+      expect(
+        PhononModel.byId('phonon-40m-multilingual'),
+        PhononModel.multilingual40m,
+      );
       expect(PhononModel.byId('phonon-40m-fr'), PhononModel.french40m);
       expect(PhononModel.byId('nope'), isNull);
     });
 
     test('pins every file to a revision and a hash', () {
       for (final model in PhononModel.all) {
-        expect(model.revision, matches(RegExp(r'^[0-9a-f]{40}$')),
-            reason: model.id);
+        expect(
+          model.revision,
+          matches(RegExp(r'^[0-9a-f]{40}$')),
+          reason: model.id,
+        );
         expect(model.files.map((f) => f.path), [
           'config.json',
           'default-voice.safetensors',
@@ -54,7 +59,8 @@ void main() {
           'tokenizer.json',
         ]);
         for (final file in model.files) {
-          final pinned = RegExp(r'^[0-9a-f]{64}$').hasMatch(file.sha256) ||
+          final pinned =
+              RegExp(r'^[0-9a-f]{64}$').hasMatch(file.sha256) ||
               RegExp(r'^[0-9a-f]{40}$').hasMatch(file.gitBlobSha1);
           expect(pinned, isTrue, reason: '${model.id}/${file.path}');
         }
@@ -68,11 +74,16 @@ void main() {
       expect(PhononModel.all, hasLength(17));
       for (final language in PhononLanguage.values) {
         if (language == PhononLanguage.none) continue;
-        expect(PhononModel.forLanguage(language.code), isNotEmpty,
-            reason: language.code);
+        expect(
+          PhononModel.forLanguage(language.code),
+          isNotEmpty,
+          reason: language.code,
+        );
       }
-      expect(PhononModel.forLanguage('fr'),
-          [PhononModel.multilingual40m, PhononModel.french40m]);
+      expect(PhononModel.forLanguage('fr'), [
+        PhononModel.multilingual40m,
+        PhononModel.french40m,
+      ]);
       final ids = PhononModel.all.map((m) => m.id).toSet();
       expect(ids, hasLength(PhononModel.all.length));
       for (final m in PhononModel.all) {

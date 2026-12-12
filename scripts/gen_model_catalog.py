@@ -15,6 +15,7 @@ Usage: uv run scripts/gen_model_catalog.py   (uses the `hf auth login` token)
 """
 import hashlib
 import os
+import subprocess
 
 from huggingface_hub import HfApi, hf_hub_download
 
@@ -99,6 +100,7 @@ def main():
     ]
     with open(OUT, "w") as f:
         f.write("\n".join(out))
+    subprocess.run(["dart", "format", OUT], check=True)
 
 
 main()
